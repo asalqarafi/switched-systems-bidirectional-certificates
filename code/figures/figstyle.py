@@ -1,4 +1,4 @@
-"""Common style for the figures of the manuscript (P124).
+"""Common style for the figures of the manuscript.
 
 Every figure script imports this module. It fixes the paths, the font (TeX Gyre Pagella,
 the OpenType version of the Palatino used by the MDPI class through mathpazo; GUST font

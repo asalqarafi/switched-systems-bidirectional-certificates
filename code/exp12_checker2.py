@@ -1,4 +1,4 @@
-"""exp12 (tema-03, P124-S6): single matrices with entries in {-2,...,2} along the checkerboard step C_1 -> C_2
+"""exp12 (prescribed meshes): single matrices with entries in {-2,...,2} along the checkerboard step C_1 -> C_2
 (and, for the flagged ones, C_2 -> C_4).  Float screening (relative increase > 1e-4), exact certification of
 every flagged increase (coarse primal y = (I - M/a)^{-1} 1 > 0, fine Collatz-Wielandt mu).
 usage: exp12_checker2.py OUT.json WORKERS SHARD NSHARDS

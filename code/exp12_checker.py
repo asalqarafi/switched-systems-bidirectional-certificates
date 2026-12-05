@@ -1,4 +1,4 @@
-"""exp12 (tema-03, P124-02): the checkerboard diagonal rule C_K on exactly the rays R_K (n = 3).
+"""exp12 (prescribed meshes): the checkerboard diagonal rule C_K on exactly the rays R_K (n = 3).
 
 On each facet, the grid cell with lower corner (b0, b1) (facet coordinates scaled by K, b in [-K, K-1])
 is split by the diagonal through its lower corner if b0 + b1 is even and by the other diagonal if odd.
