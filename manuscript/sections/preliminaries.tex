@@ -1,0 +1,18 @@
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Switched systems and the joint spectral radius}
+Let $\cA=\{A_1,\dots,A_m\}\subset\Q^{n\times n}$ and consider
+\begin{equation}\label{eq:sys}
+x_{t+1}=A_{\sigma(t)}x_t,\qquad \sigma:\mathbb{N}\to\{1,\dots,m\}\ \text{arbitrary}.
+\end{equation}
+For a word $w=(w_1,\dots,w_k)$ write $A_w=A_{w_k}\cdots A_{w_1}$ and $|w|=k$. The joint spectral radius is
+\begin{equation}\label{eq:jsr}
+\jsr(\cA)=\lim_{k\to\infty}\max_{|w|=k}\|A_w\|^{1/k}=\limsup_{k\to\infty}\max_{|w|=k}\rho(A_w)^{1/k},
+\end{equation}
+where the first limit exists and does not depend on the norm~\cite{rota1960}, and the second equality is the Berger--Wang theorem~\cite{bergerwang1992}. System~\eqref{eq:sys} is uniformly exponentially stable if and only if $\jsr(\cA)<1$~\cite{jungers2009}. For every $\varepsilon>0$ there is a norm $N$ on $\R^n$ with $N(A_ix)\le(\jsr(\cA)+\varepsilon)N(x)$ for all $i$ and $x$~\cite{rota1960}; if $\cA$ is irreducible one may take $\varepsilon=0$ (an extremal norm)~\cite{jungers2009}. Deciding whether $\jsr(\cA)\le1$ is undecidable for pairs of rational matrices~\cite{blondeltsitsiklis2000}.
+
+\subsection{Gauges}
+A function $G:\R^n\to[0,\infty)$ is a \emph{gauge} if it is positively homogeneous, subadditive and $G(x)>0$ for $x\neq0$. A gauge is a norm if in addition $G(-x)=G(x)$. Every gauge is the Minkowski functional of a compact convex set with the origin in its interior; it satisfies $c_1\|x\|\le G(x)\le c_2\|x\|$ for some $0<c_1\le c_2$ and $|G(a)-G(b)|\le \max\{G(a-b),G(b-a)\}$.
+
+\subsection{Nonnegative matrices}
+For $M\in\R^{N\times N}_{\ge0}$ and $\lambda\ge0$ we use the Collatz--Wielandt facts: if $My\le\lambda y$ for some $y\in\R^N$ with all entries positive ($y\gg0$), then $\rho(M)\le\lambda$; if $M^\top\nu\ge\lambda\nu$ or $Mx\ge\lambda x$ for some nonzero $\nu\ge0$ or $x\ge0$, then $\rho(M)\ge\lambda$; and $M$ has a nonnegative right eigenvector for the eigenvalue $\rho(M)$.

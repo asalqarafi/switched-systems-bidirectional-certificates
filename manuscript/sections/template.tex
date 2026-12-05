@@ -1,0 +1,62 @@
+\section{The fan template and its soundness}\label{sec:template}
+
+\subsection{Fans, representations and lifts}
+\begin{Definition}\label{def:fan}
+A \emph{ray set} is a finite set $\{r_1,\dots,r_N\}\subset\Q^n\setminus\{0\}$ whose conic hull is $\R^n$. A \emph{nonnegative representation} of $\cA$ on the ray set is a tuple $\mathcal M=(M_1,\dots,M_m)$ of matrices $M_i\in\Q^{N\times N}_{\ge0}$ with
+\begin{equation}\label{eq:rep}
+A_i r_k=\sum_{s=1}^N (M_i)_{ks}\,r_s\qquad (i=1,\dots,m;\ k=1,\dots,N).
+\end{equation}
+\end{Definition}
+Because the rays generate $\R^n$ as a cone, every vector $A_ir_k$ has at least one nonnegative representation, and each one is found by a linear program with rational data. The representation used throughout is the \emph{barycentric lift} on a simplicial fan.
+
+\begin{Definition}\label{def:PhiK}
+For $K\in\mathbb{N}_{\ge1}$ let $\Phi_K$ be the ray set $\{x\in K^{-1}\mathbb{Z}^n:\ \|x\|_\infty=1\}$. Each facet $\{x_j=\pm1\}$ of the cube $[-1,1]^n$ is divided into the grid cells of side $1/K$, and each cell into the $(n-1)!$ simplices of the Freudenthal (Kuhn) triangulation, taken in the global coordinates: a point with offsets $t_k\in[0,1]$ from the lower corner of its cell lies in the simplex given by sorting the $t_k$ in decreasing order. The restriction of this triangulation to a face of a cell is the Freudenthal triangulation of that face, so the triangulations of two facets agree on their common faces, and the cones over all these simplices form a complete simplicial fan. For $z\neq0$ let $u=z/\|z\|_\infty$, choose a facet containing $u$ and a simplex $\Delta=\conv\{r_{s_0},\dots,r_{s_{n-1}}\}$ of that facet containing $u$ (fixed tie-breaking rule), and let $\beta_0,\dots,\beta_{n-1}\ge0$, $\sum_l\beta_l=1$, be the barycentric coordinates of $u$ in $\Delta$. The \emph{barycentric lift} $M_i$ has row $k$ equal to $\|A_ir_k\|_\infty\sum_l\beta_l e_{s_l}^\top$ with $z=A_ir_k$ (the zero row if $A_ir_k=0$).
+\end{Definition}
+
+The barycentric lift satisfies~\eqref{eq:rep}, has rational entries when $\cA$ is rational, and every row is supported on the vertices of one simplex, whose $\ell_\infty$-diameter is at most $1/K$. The number of rays is $(2K+1)^n-(2K-1)^n$. Figure~\ref{fig:fans} shows $\Phi_K$ for $n=2$ and the triangulation of one facet for $n=3$.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_01_freudenthal_fans.pdf}
+\caption{The Freudenthal fans $\Phi_K$ of Definition~\ref{def:PhiK}. (\textbf{a})--(\textbf{c}) $n=2$, $K=1,2,3$: the rays (dots) on the boundary of the square and the cones between consecutive rays; $\Phi_K$ has $8K$ rays. (\textbf{d})--(\textbf{f}) $n=3$: the triangulation of the facet $x_3=1$ for $K=1,2,4$ ($8$, $32$ and $128$ triangles). Thick lines in (\textbf{e}) and (\textbf{f}) are the edges of the previous level, so $\Phi_{2K}$ refines $\Phi_K$. Geometry generated from the definition.}
+\label{fig:fans}
+\end{figure}
+
+
+\subsection{The template linear program}
+\begin{Definition}\label{def:template}
+Given a representation $\mathcal M$ and $\lambda\ge0$, the \emph{template} $T(\mathcal M,\lambda)$ is the polyhedron
+\[
+T(\mathcal M,\lambda)=\{y\in\R^N:\ y\ge\mathbf 1,\ M_iy\le\lambda y\ (i=1,\dots,m)\}.
+\]
+Its \emph{value} is $\lambda^*(\mathcal M)=\inf\{\lambda\ge0: T(\mathcal M,\lambda)\neq\emptyset\}$. For the barycentric lift on $\Phi_K$ we write $\lambda^*(\Phi_K)$.
+\end{Definition}
+
+By homogeneity, $T(\mathcal M,\lambda)\neq\emptyset$ if and only if there is $y\gg0$ with $M_iy\le\lambda y$ for all $i$, and $T(\mathcal M,\lambda)\subseteq T(\mathcal M,\lambda')$ for $\lambda\le\lambda'$.
+
+\subsection{Soundness without convexity constraints}
+\begin{Lemma}[Gauge lemma]\label{lem:gauge}
+Let $\mathcal M$ be a nonnegative representation and let $y\gg0$ satisfy $M_iy\le\lambda y$ for all $i$. Define
+\begin{equation}\label{eq:gauge}
+G_y(x)=\min\Big\{\sum_{s=1}^Nc_sy_s:\ \sum_{s=1}^Nc_sr_s=x,\ c\ge0\Big\}.
+\end{equation}
+Then $G_y$ is a polyhedral gauge whose unit ball is $\conv\{r_s/y_s\}$, and $G_y(A_ix)\le\lambda\,G_y(x)$ for all $x\in\R^n$ and all $i$. Consequently $\jsr(\cA)\le\lambda$.
+\end{Lemma}
+\begin{proof}
+The minimum in~\eqref{eq:gauge} is attained because the feasible set is a nonempty polyhedron (the rays generate $\R^n$) and the objective is bounded below by $0$. Positive homogeneity and subadditivity follow from scaling and adding feasible $c$. If $x\neq0$ and $c$ is feasible, then $\|x\|\le\sum_sc_s\|r_s\|\le\max_s(\|r_s\|/y_s)\sum_sc_sy_s$, so $G_y(x)\ge\|x\|/\max_s(\|r_s\|/y_s)>0$. Writing $x=\sum_sc_sr_s=\sum_s(c_sy_s)(r_s/y_s)$ shows that $G_y(x)\le1$ exactly when $x$ is a convex combination of $0$ and the points $r_s/y_s$; since $0$ is interior to $\conv\{r_s/y_s\}$ the unit ball is that polytope.
+
+Fix $x$ and an optimal $c^\star$ in~\eqref{eq:gauge}. By~\eqref{eq:rep},
+\[
+A_ix=\sum_kc^\star_kA_ir_k=\sum_s\Big(\sum_kc^\star_k(M_i)_{ks}\Big)r_s,
+\]
+and the coefficients $\sum_kc^\star_k(M_i)_{ks}$ are nonnegative. Hence they are feasible for $A_ix$ and
+\[
+G_y(A_ix)\le\sum_s\sum_kc^\star_k(M_i)_{ks}y_s=(c^\star)^\top M_iy\le\lambda\,(c^\star)^\top y=\lambda\,G_y(x).
+\]
+Iterating, $G_y(A_wx)\le\lambda^{|w|}G_y(x)$, and the equivalence of $G_y$ with any norm gives $\max_{|w|=k}\|A_w\|\le C\lambda^k$, so $\jsr(\cA)\le\lambda$.
+\end{proof}
+
+\begin{Remark}\label{rem:convexity}
+For the barycentric lift, $(M_iy)_k$ is the value at $A_ir_k$ of the piecewise-linear interpolant $V_y$ of the values $y_s$ on the fan. The conditions $M_iy\le\lambda y$ are therefore exactly the vertex conditions of the linear program of~\cite{palacios2024}, without the local convexity constraints that make $V_y$ itself convex. Lemma~\ref{lem:gauge} shows that those constraints are not needed for soundness: whether or not $V_y$ is convex, its convex envelope $G_y\le V_y$ decreases at rate $\lambda$. When $V_y$ is convex, $G_y=V_y$.
+
+Lemma~\ref{lem:gauge} is an instance of the classical vertex characterisation of contractive polytopes: with $v_s=r_s/y_s$ one has $A_iv_k=\sum_s\Lambda^{(i)}_{sk}v_s$ with $\Lambda^{(i)}_{sk}=(M_i)_{ks}y_s/y_k\ge0$ and column sums $(M_iy)_k/y_k\le\lambda$, which is the condition of~\cite{bitsoris1988} (see also~\cite{blanchinimiani2008}), here imposed on points that need not be vertices. Its content in the present setting is that the vertex constraints of~\cite{palacios2024} already have this form.
+\end{Remark}

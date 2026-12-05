@@ -1,0 +1,14 @@
+{
+ "planes": 25,
+ "cells": 336,
+ "arrangement_vertices": 194,
+ "K2": 30,
+ "rays": 21602,
+ "cones": 43200,
+ "complete": "degree 1",
+ "ray_set_equals_R_K2": true,
+ "refines_Phi1": true,
+ "B_rate_6_5": true,
+ "B_max_ratio": "6/5",
+ "sec": 241.488343000412
+}

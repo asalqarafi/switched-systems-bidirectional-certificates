@@ -1,0 +1,12 @@
+M-01 primal Phi_1 at 1713/1000: (True, Fraction(125, 73))
+   max ratio of proposed y: 125/73 1.7123287671232876
+M-01 dual Phi_2 at 343/200: (True, 'strict')
+   float lam*(Phi_1) = rho(M) = 1.7099759466766995
+   float lam*(Phi_2) = rho(M) = 1.7178236336274426
+M-03 n=2 K=1 K2=2: fine simplices 16, not contained in a coarse simplex: 0
+M-03 n=2 K=2 K2=6: fine simplices 48, not contained in a coarse simplex: 0
+M-03 n=3 K=1 K2=2: fine simplices 192, not contained in a coarse simplex: 0
+M-03 n=3 K=1 K2=3: fine simplices 432, not contained in a coarse simplex: 0
+M-03 n=3 K=2 K2=4: fine simplices 768, not contained in a coarse simplex: 0
+M-03 n=3 K=2 K2=6: fine simplices 1728, not contained in a coarse simplex: 0
+M-03 n=4 K=1 K2=2: fine simplices 3072, not contained in a coarse simplex: 0

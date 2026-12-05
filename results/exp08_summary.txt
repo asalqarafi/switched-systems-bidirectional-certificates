@@ -1,0 +1,3 @@
+pairs with rq 3240 missing 0
+rho_quad/JSR(ub): max 1.414214, share > 1+1e-4: 904 of 3228
+{'stable': 7720, 'stable_noCQLF': 224}

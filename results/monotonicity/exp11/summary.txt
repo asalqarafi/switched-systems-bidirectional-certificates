@@ -1,0 +1,19 @@
+exhaustive {-1,0,1}^9 freud: matrices 19683 (shards done 2), float flags 317, exactly certified increases 12 {('freud2', 'freud4'): 12}
+exhaustive {-1,0,1}^9 octa: matrices 19683 (shards done 2), float flags 757, exactly certified increases 288 {('octa4', 'octa8'): 240, ('octa2', 'octa4'): 48}
+exhaustive {-1,0,1}^9 octa3: matrices 19683 (shards done 1), float flags 374, exactly certified increases 72 {('octa3', 'octa6'): 72}
+exhaustive {-1,0,1}^9 ujack: matrices 19683 (shards done 3), float flags 300, exactly certified increases 0 {}
+exhaustive {-1,0,1}^9 baryocta: matrices 19683 (shards done 2), float flags 358, exactly certified increases 0 {}
+random integer search ujack: matrices 3644, exactly certified increases 4
+random integer search octa: matrices 317, exactly certified increases 0
+random integer search octa3: matrices 316, exactly certified increases 0
+random integer search baryocta: matrices 600, exactly certified increases 0
+random integer search baryfreud: matrices 200, exactly certified increases 0
+random integer search freud: matrices 300, exactly certified increases 0
+grid_K30.json: {"planes": 25, "cells": 336, "arrangement_vertices": 194, "K2": 30, "rays": 21602, "cones": 43200, "complete": "degree 1", "ray_set_equals_R_K2": true, "refines_Phi1": true, "B_rate_6_5": true, "B_max_ratio": "6/5", "sec": 241.488343000412}
+universal_K1.json: {"K": 1, "planes_H(R1)": 25, "planes_walls_PhiK": 12, "planes_total": 25, "cells": 336, "rays": 242, "cones": 480, "complete": "degree 1", "refines_Phi1": true, "refines_PhiK": true, "refines_adapted_Psi": true, "B_rate_6_5": true, "B_max_ratio": "6/5", "B_rho_float": 1.0, "random_int_matrices": 300, "random_increases_gt_1e-6": 0, "random_max_rel_change": 1.7336413637991654e-08, "sec": 7.45127272605896}
+universal_K2.json: {"K": 2, "planes_H(R1)": 25, "planes_walls_PhiK": 36, "planes_total": 49, "cells": 1308, "rays": 1070, "cones": 2136, "complete": "degree 1", "refines_Phi1": true, "refines_PhiK": true, "refines_adapted_Psi": true, "B_rate_6_5": true, "B_max_ratio": "6/5", "B_rho_float": 1.0, "random_int_matrices": 300, "random_increases_gt_1e-6": 0, "random_max_rel_change": 1.190844289844506e-08, "sec": 108.72387433052063}
+adapted_B.json: {"phi1_cert": {"ok": true, "max_ratio": "6/5"}, "P_facets": 18, "n_rays_with_ysharp_lt_y": 0, "adapted_phi1": {"rays": 26, "cones": 48, "complete": "degree 1", "ok": true, "max_ratio": "6/5", "rho_float": 1.0, "interpolant_is_G": true}, "stellar_to_phi2_rays": {"rays": 98, "cones": 192, "complete": "degree 1", "same_ray_set_as_PhiK": true, "refines_adapted": true, "ok_rate_6_5": true, "max_ratio": "6/5", "rho_float": 1.0}, "stellar_to_phi4_rays": {"rays": 386, "cones": 768, "complete": "degree 1", "same_ray_set_as_PhiK": true, "refines_adapted": true, "ok_rate_6_5": true, "max_ratio": "6/5", "rho_float": 1.0}}
+cert bary_P.json: A=[[1, 0, 1], [-2, -1, 2], [1, -1, 0]] bary1->bary2 a=4790/2801 b=15245/8914 rho_float 1.709976 -> 1.710359 primal True dual True
+cert octa_O2_O4.json: A=[[1, -1, -1], [-1, 0, 0], [0, -1, 0]] octa2->octa4 a=21/20 b=6/5 rho_float 1.000000 -> 1.204516 primal True dual True
+cert octa_O3_O6_nilpotent.json: A=[[1, 0, 1], [-1, 0, 1], [-1, 0, -1]] octa3->octa6 a=1/100 b=3/10 rho_float 0.000000 -> 0.333333 primal True dual True
+cert ujack_UJ1_UJ2.json: A=[[-2, 1, 1], [-2, -1, 0], [-1, 2, 1]] ujack1->ujack2 a=21/20 b=23/20 rho_float 1.000000 -> 1.163315 primal True dual True

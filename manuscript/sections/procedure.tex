@@ -1,0 +1,47 @@
+\section{A procedure with three semantically distinct outputs}\label{sec:procedure}
+
+\begin{algorithm}[H]
+\caption{Three-output certification for $\cA\subset\Q^{n\times n}$}\label{alg:three}
+\begin{algorithmic}[1]
+\For{$k=1,2,\dots$}
+  \State $K\gets 2^{k-1}$; build the barycentric lift $\mathcal M^{(K)}$ on $\Phi_K$ in rational arithmetic
+  \State solve $\max\{t:\ y\ge\mathbf1,\ M_iy\le y-t\mathbf1\ \forall i,\ t\le1\}$ exactly
+  \If{$t^\star>0$}
+     \State \Return \textsc{Stable} with $y$ and $\lambda=\max_{i,k}(M_iy)_k/y_k<1$ \Comment{Lemma~\ref{lem:gauge}}
+  \Else
+     \State record a rational dual $\mu^{(K)}$ at $\lambda=1$ \Comment{\textsc{Template infeasible} on $\Phi_K$}
+  \EndIf
+  \For{every word $w$ with $|w|=k$}
+     \If{$\rho(A_w)>1$ (exact test on the characteristic polynomial)}
+        \State \Return \textsc{Unstable} with $w$
+     \EndIf
+  \EndFor
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+Figure~\ref{fig:flow} shows the control flow and the three outputs.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_08_three_outcome_flowchart.pdf}
+\caption{Control flow of Algorithm~\ref{alg:three}. \textsc{Stable} and \textsc{Unstable} end the procedure with statements about the system (Lemma~\ref{lem:gauge}, and $\jsr(\cA)\ge\rho(A_w)^{1/|w|}$). \textsc{Template infeasible} is recorded at every level that does not certify stability and is a statement about the template on $\Phi_K$ only (Theorem~\ref{thm:strictalt}). By Theorem~\ref{thm:three} the loop terminates if and only if $\jsr(\cA)\neq1$.}
+\label{fig:flow}
+\end{figure}
+
+The linear program in line 3 has $t^\star>0$ exactly when (SP) of Theorem~\ref{thm:strictalt} holds (scale $y$ by $1/t^\star$), that is, when $\lambda^*(\Phi_K)<1$. When $t^\star\le0$, Theorem~\ref{thm:strictalt} yields a rational certificate (SD), which may satisfy $\sum_i(M_i^\top-I)\mu_i=0$, and which certifies $\lambda^*(\Phi_K)\ge1$.
+
+\begin{Theorem}[Termination exactly off the boundary]\label{thm:three}
+Algorithm~\ref{alg:three} is sound: \textsc{Stable} implies $\jsr(\cA)<1$ and \textsc{Unstable} implies $\jsr(\cA)>1$. It terminates if and only if $\jsr(\cA)\neq1$. More precisely,
+\begin{enumerate}
+\item if $\jsr(\cA)<1$ and $N$ is a gauge with rate $\lambda<1$, it returns \textsc{Stable} at the first $k$ with $2^{k-1}>\kappa(N)\lambda/(1-\lambda)$ at the latest;
+\item if $\jsr(\cA)>1$ it returns \textsc{Unstable} at the first $k$ for which some word of length $k$ has $\rho(A_w)>1$, which exists by the Berger--Wang formula~\eqref{eq:jsr};
+\item if $\jsr(\cA)=1$ it never returns, and at every level it outputs a rational certificate that $\lambda^*(\Phi_K)\ge1$, that is, that the template inequalities on $\Phi_K$ admit no solution with rate below $1$.
+\end{enumerate}
+\end{Theorem}
+\begin{proof}
+Soundness of \textsc{Stable} is Lemma~\ref{lem:gauge}; soundness of \textsc{Unstable} is $\jsr(\cA)\ge\rho(A_w)^{1/|w|}$. Item (1) is Corollary~\ref{cor:conv}(1), unless \textsc{Unstable} is returned earlier, which is impossible when $\jsr<1$. Item (2): \textsc{Stable} is impossible since $\lambda^*\ge\jsr>1$, and by~\eqref{eq:jsr} there are words with $\rho(A_w)^{1/|w|}>1$. Item (3): \textsc{Stable} would give $\jsr<1$ and \textsc{Unstable} $\jsr>1$.
+\end{proof}
+
+Item (3) is consistent with the undecidability of $\jsr(\cA)\le1$~\cite{blondeltsitsiklis2000}: the boundary $\jsr=1$ is exactly where no finite certificate of either kind exists, and the procedure says so with a certificate of a weaker, template-relative statement.
+
+\paragraph{Cost per level.} The lift has $N=(2K+1)^n-(2K-1)^n$ rays and $mN$ rows; building it costs $O(mNn^2\log n)$ arithmetic operations (one Freudenthal location per row), and line 3 is a linear program with $N+1$ variables and $(m+1)N$ constraints, solvable in polynomial time in its bit size. The word loop costs $m^k$ characteristic polynomials of $n\times n$ rational matrices. The exponential dependence on $n$ through $N$ is unavoidable for a fixed uniform fan. The size of the lift and of the linear program is linear in $m$; the word loop at level $k$ is exponential in $k$.

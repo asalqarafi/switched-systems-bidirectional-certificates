@@ -1,0 +1,18 @@
+records 8000 pairs 2000
+conflicts 0
+('JSR<1', 'INCONCLUSIVE') 3
+('JSR<1', 'STABLE') 2046
+('JSR=1', 'INCONCLUSIVE') 354
+('JSR>1', 'INCONCLUSIVE') 8
+('JSR>1', 'UNSTABLE') 5496
+('bracket∋1', 'INCONCLUSIVE') 93
+STABLE by K [(1, 1828), (2, 186), (4, 32)]
+UNSTABLE by word length [(1, 4727), (2, 472), (3, 203), (4, 47), (5, 36), (6, 9), (7, 2)]
+stable systems with an exact NONEXIST dual at a coarser fan: 218
+   [[-1, 0, 1], [-1, 0, 1], [-1, -1, 0]] [[0, -1, 0], [1, 0, -1], [1, -1, -1]] 2/3 [[1, 'NONEXIST'], [2, 'STABLE']] lb=1.44225 ub=1.44225
+   [[-1, 0, 0], [1, 1, 0], [0, 0, -1]] [[-1, -1, 1], [0, -1, -1], [1, 1, 0]] 2/3 [[1, 'NONEXIST'], [2, 'STABLE']] lb=1.46557 ub=1.46979
+   [[0, -1, -1], [1, 1, 1], [0, 1, 1]] [[-1, 1, 0], [0, 1, 0], [-1, 1, -1]] 1/2 [[1, 'NONEXIST'], [2, 'STABLE']] lb=1.88721 ub=1.88721
+   [[1, 1, 0], [0, -1, -1], [1, 1, 0]] [[-1, -1, 1], [-1, 1, -1], [0, 1, -1]] 1/2 [[1, 'NONEXIST'], [2, 'STABLE']] lb=1.66851 ub=1.69119
+   [[1, 0, 1], [1, 0, 0], [0, -1, 0]] [[0, 1, -1], [0, 1, 1], [1, 0, -1]] 2/3 [[1, 'NONEXIST'], [2, 'STABLE']] lb=1.42494 ub=1.42595
+levels where neither primal nor exact dual could be produced: Counter()
+max sec 6.549

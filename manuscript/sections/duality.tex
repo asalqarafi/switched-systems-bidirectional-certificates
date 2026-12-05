@@ -1,0 +1,60 @@
+\section{Template value and rational certificates of nonexistence}\label{sec:duality}
+
+\subsection{A theorem of alternatives}
+\begin{Theorem}[Alternatives]\label{thm:alt}
+Let $\mathcal M$ be a nonnegative representation with rational entries and let $\lambda\in\Q_{\ge0}$. Exactly one of the following holds.
+\begin{enumerate}
+\item[(P)] There is $y\in\Q^N$ with $y\ge\mathbf1$ and $M_iy\le\lambda y$ for $i=1,\dots,m$.
+\item[(D)] There are $\mu_1,\dots,\mu_m\in\Q^N_{\ge0}$ such that $\nu:=\sum_{i}(M_i^\top-\lambda I)\mu_i$ satisfies $\nu\ge0$ and $\nu\neq0$.
+\end{enumerate}
+Moreover, if (P) or (D) holds, it holds with a certificate whose entries have bit length bounded by a polynomial in $N$, $m$ and the bit length of $\lambda$ and of the entries of $\mathcal M$.
+\end{Theorem}
+\begin{proof}
+(P) is the system $-y\le-\mathbf1$, $(M_i-\lambda I)y\le0$. By Farkas' lemma it is infeasible if and only if there are $\eta\ge0$ and $\mu_i\ge0$ with $-\eta+\sum_i(M_i-\lambda I)^\top\mu_i=0$ and $-\mathbf1^\top\eta<0$, that is, (D) with $\nu=\eta$. Rationality and the bit bound follow because both systems have rational data and, when feasible, have a basic solution, whose entries are ratios of minors of the constraint matrix (Cramer's rule).
+\end{proof}
+
+A certificate (D) is a finite nonnegative mass $\mu_i(k)$ on pairs (ray $r_k$, mode $i$). After one step and the redistribution prescribed by the representation, the mass arriving at each ray $s$, namely $\sum_i(M_i^\top\mu_i)_s$, is at least $\lambda$ times the mass that left $s$, $\lambda\sum_i\mu_i(s)$, with strict inequality somewhere. Its semantics is limited to the template.
+
+\begin{Proposition}[What a dual certificate proves]\label{prop:dualsem}
+If (D) holds for $\lambda$, then $\lambda^*(\mathcal M)\ge\lambda$: no $y\gg0$ satisfies $M_iy\le\lambda'y$ for all $i$ when $\lambda'<\lambda$, so Lemma~\ref{lem:gauge} cannot be applied with the representation $\mathcal M$ at any rate below $\lambda$. The same conclusion holds if $\mu\neq0$ and $\nu=0$.
+\end{Proposition}
+\begin{proof}
+For $\lambda'<\lambda$, $\sum_i(M_i^\top-\lambda'I)\mu_i=\nu+(\lambda-\lambda')\sum_i\mu_i$, which is nonnegative and nonzero whenever $\mu\neq0$ (note $\nu\neq0$ forces $\mu\neq0$). By Theorem~\ref{thm:alt}, $T(\mathcal M,\lambda')=\emptyset$.
+\end{proof}
+
+A dual certificate concerns the inequalities of the representation, not the ray set. It does not exclude a gauge $G_y$ with rate below $\lambda$ for some $y$: the inequalities $M_iy\le\lambda y$ are sufficient for $G_y(A_ix)\le\lambda G_y(x)$ but not necessary, because $(M_iy)_k$ may exceed $G_y(A_ir_k)$. For a crude example take $n=1$, rays $\pm1$, $A=0$ and the admissible representation $M=\left(\begin{smallmatrix}2&2\\2&2\end{smallmatrix}\right)$ of $Ar_k=0$; then $\mu=(1,1)$ certifies $\lambda^*(M)\ge1$ (indeed $\lambda^*(M)=\rho(M)=4$), while $G_{(1,1)}=|\cdot|$ has rate $0$. We do not know whether the same can happen for the barycentric lift; for the family of Section~\ref{sec:examples}, a numerical search over all symmetric radii on the rays of $\Phi_1$ found no gauge $G_y$ with rate below $1.07869$, the value of the barycentric template (Section~\ref{sec:examples}). A fortiori, a dual certificate does not prove $\jsr(\cA)\ge\lambda$.
+
+The procedure of Section~\ref{sec:procedure} needs the strict version at rate $1$.
+
+\begin{Theorem}[Strict alternative]\label{thm:strictalt}
+Let $\mathcal M$ be a nonnegative representation with rational entries. Exactly one of the following holds.
+\begin{enumerate}
+\item[(SP)] There is $y\in\Q^N$ with $y\ge\mathbf1$ and $M_iy\le y-\mathbf1$ for $i=1,\dots,m$.
+\item[(SD)] There are $\mu_1,\dots,\mu_m\in\Q^N_{\ge0}$, not all zero, with $\sum_i(M_i^\top-I)\mu_i\ge0$.
+\end{enumerate}
+(SP) holds if and only if $\lambda^*(\mathcal M)<1$. Certificates of polynomial bit length exist as in Theorem~\ref{thm:alt}.
+\end{Theorem}
+\begin{proof}
+If $y\gg0$ satisfies $M_iy\le y-\mathbf1$, then $\sum_i(M_i^\top-I)\mu_i\ge0$ with $\mu\ge0$, $\mu\neq0$ would give $0\le y^\top\sum_i(M_i^\top-I)\mu_i=\sum_i\mu_i^\top(M_i-I)y\le-\sum_i\mathbf1^\top\mu_i<0$. If (SP) fails, write it as $-y\le-\mathbf1$, $(M_i-I)y\le-\mathbf1$. Farkas' lemma gives multipliers $\eta\ge0$ and $\mu_i\ge0$ with $\sum_i(M_i^\top-I)\mu_i=\eta$ and $\mathbf1^\top\eta+\sum_i\mathbf1^\top\mu_i>0$. If $\mu=0$ then $\eta=0$, contradicting the last inequality; hence $\mu\neq0$ and (SD) holds. Finally, (SP) gives $\max_{i,k}(M_iy)_k/y_k<1$, hence $\lambda^*<1$; conversely, if $\lambda^*<\lambda<1$, a point $y$ of $T(\mathcal M,\lambda)$ satisfies $M_iy\le y-(1-\lambda)\mathbf1$, and $y/(1-\lambda)$ satisfies (SP).
+\end{proof}
+Unlike (D), a certificate (SD) may have $\sum_i(M_i^\top-I)\mu_i=0$. Both kinds certify $\lambda^*(\mathcal M)\ge1$ by Proposition~\ref{prop:dualsem}.
+
+\subsection{The template value as a spectral radius}
+For a selection $\pi:\{1,\dots,N\}\to\{1,\dots,m\}$ let $M_\pi$ be the matrix whose $k$-th row is the $k$-th row of $M_{\pi(k)}$. The family $\{M_\pi\}$ has independent row uncertainty in the sense of~\cite{blondel2009}.
+
+\begin{Theorem}[Spectral formula]\label{thm:spectral}
+For every nonnegative representation,
+\[
+\jsr(\cA)\ \le\ \lambda^*(\mathcal M)\ =\ \max_{\pi}\rho(M_\pi).
+\]
+Moreover $\lambda^*(\mathcal M)=\jsr(\{M_\pi\}_\pi)$, the joint spectral radius of the family with independent row uncertainty, which may exceed $\jsr(\{M_1,\dots,M_m\})$. If (D) holds for $\lambda$, or if $\mu\neq0$ and $\nu=0$, a selection $\pi$ with $\rho(M_\pi)\ge\lambda$ can be read off from the certificate.
+\end{Theorem}
+\begin{proof}
+Write $\rho^\star=\max_\pi\rho(M_\pi)$. If $T(\mathcal M,\lambda)\ne\emptyset$, pick $y\gg0$ in it. Then $M_\pi y\le\lambda y$ row by row for every $\pi$, so $\rho(M_\pi)\le\lambda$; hence $\lambda^*\ge\rho^\star$.
+
+Conversely let $T(\mathcal M,\lambda)=\emptyset$ and take $\mu_i$ as in (D). Put $\bar\nu_k=\sum_i\mu_i(k)$; $\bar\nu\ne0$ because $\nu\neq0$ forces $\mu\neq0$. For $\bar\nu_k>0$ let $\bar m_k=\bar\nu_k^{-1}\sum_i\mu_i(k)\,M_i[k,:]$, a convex combination of the $k$-th rows; otherwise let $\bar m_k=M_1[k,:]$. The matrix $\bar M$ with rows $\bar m_k$ satisfies $\bar M^\top\bar\nu=\sum_iM_i^\top\mu_i\ge\lambda\bar\nu$, hence $\rho(\bar M)\ge\lambda$. Let $x\ge0$, $x\ne0$, with $\bar Mx=\rho(\bar M)x$, and let $\pi(k)$ maximise $M_i[k,:]\,x$ over $i$. Then $M_\pi x\ge\bar Mx=\rho(\bar M)x$, so $\rho(M_\pi)\ge\rho(\bar M)\ge\lambda$. Thus every infeasible $\lambda$ satisfies $\lambda\le\rho^\star$, i.e.\ $\lambda^*\le\rho^\star$. The bound $\jsr(\cA)\le\lambda^*$ follows from Lemma~\ref{lem:gauge} applied to every feasible $\lambda>\lambda^*$. Finally, a vector $y\gg0$ with $M_\pi y\le\lambda y$ for all $\pi$ bounds every product of matrices $M_\pi$ in the weighted norm $\|v\|_y=\max_k|v_k|/y_k$ by $\lambda^{\text{length}}$, so $\jsr(\{M_\pi\})\le\lambda^*$; the reverse inequality holds because $\rho(M_\pi)\le\jsr(\{M_\pi\})$ for each $\pi$. The argument with $\nu=0$ is identical, since only $\bar M^\top\bar\nu\ge\lambda\bar\nu$ with $\bar\nu\ne0$ was used.
+\end{proof}
+
+\begin{Remark}
+The infimum $\lambda^*(\mathcal M)$ need not be attained: if the maximising $M_\pi$ is reducible, $T(\mathcal M,\lambda^*)$ may be empty. For instance, the single matrix $M=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ has $\lambda^*(M)=\rho(M)=1$, but $My\le y$ forces $y_2\le0$, so $T(M,1)=\emptyset$; $\mu=(1,0)$ gives $(M^\top-I)\mu=(0,1)^\top$, a certificate (D) at $\lambda=1$. The value is the spectral radius of some $M_\pi$, hence an algebraic number. Bisection over rational $\lambda$ with exact linear programs brackets it to any accuracy; an exact representation requires identifying an optimal selection, for example by the spectral simplex (policy iteration) method of~\cite{protasov2016} for families with independent row uncertainty. Equality with $\jsr$ of $\{M_\pi\}$ is the independent-row-uncertainty identity of~\cite{blondel2009}; the elementary argument above is given because it also produces the selection from a dual certificate.
+\end{Remark}

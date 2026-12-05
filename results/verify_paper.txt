@@ -1,0 +1,38 @@
+[OK] Hadamard n=2: l1 radii in T(Phi_1,1) max ratio 1
+[OK] Hadamard n=2: sum A R A^T = n^2 I and sum R = n I 
+[OK] Hadamard n=2: rho(A_k) = 1 
+[OK] Hadamard n=4: l1 radii in T(Phi_1,1) max ratio 1
+[OK] Hadamard n=4: sum A R A^T = n^2 I and sum R = n I 
+[OK] Hadamard n=4: rho(A_k) = 1 
+[OK] Example (b): integer radii on Phi_2 with rate 76/77 max ratio 76/77
+[OK] Example (b): dual on Phi_1 at lambda=1 strict
+[OK] Corollary computable: b=13, c_13=2^18/3^12, C=128000/61731, K_cert=40 
+[OK] finite-horizon norm W_13: W(A_i x) <= (19/20) W(x) and W <= C||x|| at 300 rational points 
+[OK] golden pair: rho(A1A2) > 2.618 and < 2.619 
+[OK] non-monotone n=2, A=[[2,1],[-2,2]]: lam*(Phi_2) <= 123/50 < 247/100 <= lam*(Phi_3) 
+[OK] non-monotone n=3, B: explicit integer radii on Phi_1 at rate 6/5 max ratio 6/5
+[OK] non-monotone n=3, B: cycle Ba=b, Bb=c/2+d/2+3a/2, Bc=e, Be=-Bb on Phi_2 
+[OK] non-monotone n=3, B: M x >= (7/5) x on Phi_2 (Collatz-Wielandt), and 6/5 < 7/5 
+[OK] non-monotone n=3, B: stored certificates lam*(Phi_1) <= 21/20, lam*(Phi_2) >= 7/5 
+[OK] non-monotone n=3, B: lam*(Phi_3) >= 23/20 
+[OK] non-monotone n=3, B: lam*(Phi_4) <= 21/20 (386 rays) max ratio 6409/6296
+[OK] nilpotent C: lam*(Phi_2) <= 1/100 < 49/100 <= lam*(Phi_4) 
+[OK] second n=3 example [[1,0,1],[-2,-1,2],[1,-1,0]]: lam*(Phi_1) <= 1713/1000 < 343/200 <= lam*(Phi_2) 
+[OK] non-monotone n=2: printed integer y on Phi_2 (residual >= 21/50) and mu on Phi_3 (residual >= 317/100) min residuals 21/50, 317/100
+[OK] adapted fan of B on the 26 rays of Phi_1: complete, G_y feasible at 6/5 max ratio 6/5
+[OK] stellar refinement on the 98 rays of Phi_2: refines Psi, G_y feasible at 6/5 (< sqrt2 <= lam*(Phi_2)) max ratio 6/5
+[OK] universal arrangement H(R_1): 25 planes, 336 cells, fan complete, refines Phi_1 and Psi, G_y feasible at 6/5 max ratio 6/5
+[OK] octahedral: lam*(O_2) <= 21/20 < 6/5 <= lam*(O_4) A=[[1, -1, -1], [-1, 0, 0], [0, -1, 0]]
+[OK] octahedral, nilpotent A: lam*(O_3) <= 1/100 < 3/10 <= lam*(O_6) A=[[1, 0, 1], [-1, 0, 1], [-1, 0, -1]]
+[OK] Union Jack: lam*(UJ_1) <= 21/20 < 23/20 <= lam*(UJ_2) A=[[-2, 1, 1], [-2, -1, 0], [-1, 2, 1]]
+[OK] barycentric: lam*(bary^1) <= 4790/2801 < 15245/8914 <= lam*(bary^2) A=[[1, 0, 1], [-2, -1, 2], [1, -1, 0]]
+[OK] octahedral nilpotent example: A^3 = 0 
+{'planes': 25, 'cells': 336, 'arrangement_vertices': 194, 'K2': 30}
+[OK] fan on exactly the rays of Phi_30 refining H(R_1): 21602 rays, 43200 cones, complete, refines Phi_1, G_y feasible at 6/5 max ratio 6/5
+[OK] Prop. periodic: all 3^6 nested period-two cell rules increase from K=1 to K=2 (exact y, mu; A_5: 648, A_5': 81) 
+[OK] A_5' is conjugate to A_5 by a signed permutation 
+[OK] checkerboard: C_2 refines C_1 and Phi_1, lam*(C_1;A_5) <= 201/100 < 101/50 <= lam*(C_2;A_5) 
+[OK] rank-one family: Phi_1 centrally symmetric, Psi_2 does not refine it, I[h](+-v) = 1 on Phi_1 and 7 on Psi_2 
+[OK] crossings of R_1: 168 directions outside R_1 with primitive norms 2/3/5 = 48/72/48; witnesses (1,1,2), (-3,-2,-1), (5,3,1) valid 
+[OK] crossing (-3,-2,-1): max_k I[h_k](d)/h_k(d) = 29/9, 19/9, 14/9 on Phi_1, Phi_2, Phi_4 
+ALL OK

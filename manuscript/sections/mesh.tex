@@ -1,0 +1,305 @@
+\subsection{Dependence of the value on the mesh}\label{sec:mesh}
+
+Theorem~\ref{thm:conv} bounds $\lambda^*(\Phi_K)$ by a quantity that decreases in $K$. The value itself need not decrease. This subsection shows that it decreases along divisibility in the plane and not in general; Section~\ref{sec:adapted} shows that the failure comes from the triangulation and not from the rays.
+
+In this subsection and the next, a \emph{fan} is any complete simplicial fan $\Sigma$ whose rays $r_1,\dots,r_N\in\Q^n$ have pairwise distinct directions. Its barycentric lift $M_i^\Sigma$ has row $k$ equal to the conic coordinates of $A_ir_k$ in a cone of $\Sigma$ that contains it; $T(\Sigma,\lambda)$ and $\lambda^*(\Sigma)$ are as in Definition~\ref{def:template}, and $V_y$ (or $V_y^\Sigma$) is the function that is linear on every cone of $\Sigma$ and equals $y_s$ at $r_s$, so that $(M_i^\Sigma y)_k=V_y(A_ir_k)$. Replacing $r_s$ by $d_sr_s$ with $d_s>0$ replaces $M_i^\Sigma$ by $DM_i^\Sigma D^{-1}$, $D=\mathrm{diag}(d_s)$, and $y$ by $Dy$, so $\lambda^*(\Sigma)$ depends only on the cones. The lift is a nonnegative representation, so Lemma~\ref{lem:gauge} applies. A fan $\Sigma'$ \emph{refines} $\Sigma$ if every cone of $\Sigma'$ lies in a cone of $\Sigma$.
+
+If $K$ divides $K'$, then $\Phi_K\subseteq\Phi_{K'}$ and the fan of $\Phi_{K'}$ refines the fan of $\Phi_K$, because the Freudenthal simplices of mesh $1/K$ in a facet are the cells cut out by the hyperplanes $x_a\in K^{-1}\mathbb Z$ and $x_a-x_b\in K^{-1}\mathbb Z$, and these are among the hyperplanes of mesh $1/K'$. Let
+\[
+\lambda^*_{\mathrm{cvx}}(\Sigma)=\inf\{\lambda\ge0:\ \text{there is } y\in T(\Sigma,\lambda)\ \text{with } V^\Sigma_y \text{ convex}\}\ \ge\ \lambda^*(\Sigma).
+\]
+
+\begin{Proposition}[Transfer of convex certificates]\label{prop:transfer}
+Let the fan $\Sigma'$ refine the fan $\Sigma$, and let $y\in T(\Sigma,\lambda)$ with $V_y$ convex. Then the vector $y'$ with entries $y'_t=V_y(r'_t)$ on the rays $r'_t$ of $\Sigma'$ has interpolant $V_y$ on $\Sigma'$ and satisfies $M_i^{\Sigma'}y'\le\lambda y'$, so a positive multiple of $y'$ lies in $T(\Sigma',\lambda)$ and has a convex interpolant. Consequently, in every dimension,
+\[
+\lambda^*(\Sigma')\le\lambda^*_{\mathrm{cvx}}(\Sigma),\qquad \lambda^*_{\mathrm{cvx}}(\Sigma')\le\lambda^*_{\mathrm{cvx}}(\Sigma);
+\]
+in particular $\lambda^*(\Phi_{K'})\le\lambda^*_{\mathrm{cvx}}(\Phi_K)$ if $K$ divides $K'$.
+\end{Proposition}
+\begin{proof}
+$V_y$ is linear on every cone of $\Sigma$, hence on every cone of $\Sigma'$, so the interpolant of $y'$ on $\Sigma'$ is $V_y$ and $(M'_iy')_t=V_y(A_ir'_t)$, where $M'_i$ is the lift on $\Sigma'$. A ray $r'_t$ lies in a cone of $\Sigma$ with rays $r_{s_0},\dots,r_{s_{n-1}}$, so $r'_t=\sum_l\beta_lr_{s_l}$ with $\beta\ge0$, and $y'_t=\sum_l\beta_ly_{s_l}>0$. A convex positively homogeneous function is subadditive, hence
+\[
+V_y(A_ir'_t)\le\sum_l\beta_lV_y(A_ir_{s_l})=\sum_l\beta_l(M_iy)_{s_l}\le\lambda\sum_l\beta_ly_{s_l}=\lambda y'_t .\qedhere
+\]
+\end{proof}
+
+Without convexity of $V_y$ the first inequality of the proof is not available. In the plane convexity can always be arranged.
+
+\begin{Lemma}[Planar interpolation of a gauge]\label{lem:planar}
+Let $n=2$, let $f$ be a gauge on $\R^2$ and let $y_s=f(r_s)$ on $\Phi_K$. Then $V_y=G_y$, with $G_y$ as in~\eqref{eq:gauge}. In particular $V_y$ is a gauge.
+\end{Lemma}
+\begin{proof}
+For every $x$ the interpolation formula is one of the representations in~\eqref{eq:gauge}, so $G_y\le V_y$. Let $x$ lie in the cone $C$ spanned by two consecutive rays $r_a,r_b$, and let $\ell$ be the linear form with $\ell(r_a)=y_a$ and $\ell(r_b)=y_b$, so that $V_y=\ell$ on $C$. We claim that $\ell(r_s)\le y_s$ for every ray. No ray other than $r_a,r_b$ lies in $C$. If $r_s\in-C$, then $\ell(r_s)<0<y_s$. Otherwise $r_s=\gamma r_b-\delta r_a$ or $r_s=\gamma r_a-\delta r_b$ with $\gamma,\delta>0$. In the first case $r_b=\gamma^{-1}(r_s+\delta r_a)$, and subadditivity of $f$ gives $y_b\le\gamma^{-1}(y_s+\delta y_a)$, that is, $y_s\ge\gamma y_b-\delta y_a=\ell(r_s)$; the second case is symmetric. For any $c\ge0$ with $\sum_sc_sr_s=x$ we get $\sum_sc_sy_s\ge\sum_sc_s\ell(r_s)=\ell(x)=V_y(x)$, hence $G_y(x)\ge V_y(x)$.
+\end{proof}
+
+\begin{Lemma}[Convex certificates in the plane]\label{lem:planarcvx}
+Let $n=2$. For every $\lambda>\lambda^*(\Phi_K)$ there is $y\in T(\Phi_K,\lambda)$ such that $V_y$ is a gauge; if $\cA$ is rational, $y$ can be chosen rational. Hence $\lambda^*_{\mathrm{cvx}}(\Phi_K)=\lambda^*(\Phi_K)$.
+\end{Lemma}
+\begin{proof}
+Choose $\lambda'$ with $\lambda^*(\Phi_K)<\lambda'<\lambda$ and $\tilde y\in T(\Phi_K,\lambda')$, and put $F(y)=\max_iM_iy$ (componentwise maximum), a monotone and positively homogeneous map. Let $y^{(0)}=\mathbf1$ and $y^{(j+1)}=\mathbf1+\lambda^{-1}F(y^{(j)})$. Then $y^{(1)}\ge y^{(0)}$ and, by monotonicity, $y^{(j+1)}\ge y^{(j)}$ for all $j$. With $c=\lambda/(\lambda-\lambda')$ we have $y^{(0)}\le\tilde y\le c\tilde y$, and $y^{(j)}\le c\tilde y$ implies
+\[
+y^{(j+1)}\le\mathbf1+\lambda^{-1}cF(\tilde y)\le\Big(1+\frac{c\lambda'}{\lambda}\Big)\tilde y=c\tilde y .
+\]
+The sequence therefore increases to a limit $\bar y\ge\mathbf1$ with $\bar y=\mathbf1+\lambda^{-1}F(\bar y)$, so $M_i\bar y\le\lambda(\bar y-\mathbf1)\le\lambda\bar y$ and $\bar y\in T(\Phi_K,\lambda)$.
+
+Each $V_{y^{(j)}}$ is a gauge. Indeed $V_{\mathbf1}=\|\cdot\|_\infty$, and if $V_{y^{(j)}}$ is a gauge then
+\[
+f_j(x)=\|x\|_\infty+\lambda^{-1}\max_iV_{y^{(j)}}(A_ix)
+\]
+is a gauge with $f_j(r_k)=1+\lambda^{-1}\max_i(M_iy^{(j)})_k=y^{(j+1)}_k$, so $V_{y^{(j+1)}}$ is a gauge by Lemma~\ref{lem:planar}. Since $V_y$ depends linearly on $y$, $V_{\bar y}$ is the pointwise limit of the convex functions $V_{y^{(j)}}$; it is convex, positively homogeneous and at least $\|\cdot\|_\infty$.
+
+For rational $\cA$, run the same iteration with a rational $\gamma\in(\lambda',\lambda)$ in place of $\lambda$. The iterates are rational, each $V_{y^{(j)}}$ is a gauge, and the limit satisfies $F(\bar y)=\gamma(\bar y-\mathbf1)<\lambda\bar y$ in every component. By continuity of $F$, $F(y^{(J)})\le\lambda y^{(J)}$ for some finite $J$, and $y^{(J)}\ge\mathbf1$ is a rational point of $T(\Phi_K,\lambda)$.
+\end{proof}
+
+\begin{Theorem}[Monotonicity along divisibility in the plane]\label{thm:mono}
+Let $n=2$. If $K$ divides $K'$, then $\lambda^*(\Phi_{K'})\le\lambda^*(\Phi_K)$. In particular $\lambda^*(\Phi_{K_j})$ decreases to $\jsr(\cA)$ along every chain $K_1\mid K_2\mid\cdots$ with $K_j\to\infty$, such as $K_j=2^{j-1}$.
+\end{Theorem}
+\begin{proof}
+Proposition~\ref{prop:transfer} and Lemma~\ref{lem:planarcvx} give $\lambda^*(\Phi_{K'})\le\lambda^*_{\mathrm{cvx}}(\Phi_K)=\lambda^*(\Phi_K)$. The limit is Corollary~\ref{cor:conv}(3).
+\end{proof}
+
+The local convexity constraints of~\cite{palacios2024} hold for every $y$ with $V_y$ convex. By Lemma~\ref{lem:planarcvx}, adding them to the template in the plane therefore does not change its value.
+
+The proofs of Lemmas~\ref{lem:planar} and~\ref{lem:planarcvx} use only that $n=2$, that consecutive rays span a cone that contains no other ray, and, after rescaling, that $\|r_s\|_\infty=1$. With Proposition~\ref{prop:transfer} they give $\lambda^*(\Sigma')\le\lambda^*(\Sigma)$ whenever a planar fan $\Sigma'$ refines a planar fan $\Sigma$.
+
+Theorem~\ref{thm:mono} extends neither to non-divisible meshes nor to dimension three.
+
+\begin{Proposition}[Refinement can increase the value]\label{prop:nonmono}
+\begin{enumerate}
+\item For $n=2$ and the single matrix $A=\left(\begin{smallmatrix}2&1\\-2&2\end{smallmatrix}\right)$,
+\[
+\lambda^*(\Phi_2)\le\tfrac{123}{50}<\tfrac{247}{100}\le\lambda^*(\Phi_3).
+\]
+\item For $n=3$ and the single matrix
+\[
+B=\begin{pmatrix}-1&0&-1\\-1&0&2\\2&0&2\end{pmatrix},\qquad\jsr(B)=\rho(B)=1,
+\]
+\[
+\lambda^*(\Phi_1)\le\tfrac65<\sqrt2\le\lambda^*(\Phi_2),\qquad \lambda^*(\Phi_4)\le\tfrac{21}{20}.
+\]
+\end{enumerate}
+Consequently $\lambda^*(\Phi_K)$ is not monotone in $K$ in the plane, and for $n=3$ it is not monotone along $K=1,2,4$, although $\Phi_2$ refines $\Phi_1$. The system $\tfrac45B$ is certified \textsc{Stable} on $\Phi_1$ with rate $\tfrac{24}{25}$, while the template on $\Phi_2$ is infeasible at rate $1$, since $\lambda^*(\Phi_2)\ge\tfrac45\sqrt2>1$.
+\end{Proposition}
+\begin{proof}
+With one mode, $\lambda^*(\Phi_K)=\rho(M)$ for the lift $M$ of the matrix on $\Phi_K$ (Theorem~\ref{thm:spectral}), and $\lambda^*$ is positively homogeneous in the matrix.
+
+(1) Both lifts commute with $x\mapsto-x$, and the following vectors are extended to the opposite rays by $y_{-r}=y_r$ and $\mu_{-r}=\mu_r$. On $\Phi_2$, the values of $y$ at the rays $(1,1)$, $(1,\tfrac12)$, $(1,0)$, $(1,-\tfrac12)$, $(1,-1)$, $(\tfrac12,1)$, $(\tfrac12,-1)$, $(0,1)$ are $1792$, $1509$, $1469$, $1488$, $1806$, $1227$, $1220$, $1000$; exact evaluation gives $\frac{123}{50}y-My\ge\frac{21}{50}\mathbf1$. On $\Phi_3$, the values of $\mu$ at $(1,1)$, $(1,\tfrac23)$, $(1,\tfrac13)$, $(1,0)$, $(1,-\tfrac13)$, $(1,-\tfrac23)$, $(1,-1)$, $(\tfrac23,1)$, $(\tfrac23,-1)$, $(\tfrac13,1)$, $(\tfrac13,-1)$, $(0,1)$ are $789$, $1184$, $1321$, $1496$, $1313$, $890$, $1210$, $1634$, $1479$, $2928$, $3202$, $4041$; exact evaluation gives $(M^\top-\frac{247}{100}I)\mu\ge\frac{317}{100}\mathbf1$, a certificate (D).
+
+(2) \emph{Upper bound on $\Phi_1$.} Let $y_r=25\,|r_1+r_3|$ if $r_1+r_3\ne0$, $y_r=5$ if $r_1+r_3=0$ and $r_1\neq0$, and $y_{\pm e_2}=2$. Exact evaluation on the $26$ rays gives $My\le\frac65y$. \emph{Lower bound on $\Phi_2$.} Consider the rays $a=(0,1,\tfrac12)$, $b=(-\tfrac12,1,1)$, $c=(-\tfrac12,1,0)$, $d=(-\tfrac12,1,\tfrac12)$ and $e=(\tfrac12,\tfrac12,-1)$ of $\Phi_2$. Then $Ba=b$, $Bc=e$, and $Bb=(-\tfrac12,\tfrac52,1)=\tfrac52\,(-\tfrac15,1,\tfrac25)$; the point $(-\tfrac15,1,\tfrac25)$ lies in the Freudenthal simplex with vertices $c,d,a$, with barycentric coordinates $\tfrac15,\tfrac15,\tfrac35$, so that $Bb=\tfrac12c+\tfrac12d+\tfrac32a$. The fan is symmetric under $x\mapsto-x$ and $Be=-Bb$. Let $x$ be the vector on the rays of $\Phi_2$ with $x_{\pm a}=x_{\pm c}=1$, $x_{\pm b}=x_{\pm e}=\sqrt2$ and all other entries $0$. Then $(Mx)_{\pm a}=x_{\pm b}=\sqrt2$, $(Mx)_{\pm c}=x_{\pm e}=\sqrt2$ and $(Mx)_{\pm b}=(Mx)_{\pm e}=\tfrac32+\tfrac12=2$, so $Mx\ge\sqrt2\,x$ with $x\ge0$, $x\ne0$, and $\rho(M)\ge\sqrt2$ by the Collatz--Wielandt bound. The bound on $\Phi_4$ is an exact rational certificate on its $386$ rays. The statements on $\tfrac45B$ follow by homogeneity: $\tfrac45\cdot\tfrac65=\tfrac{24}{25}$.
+\end{proof}
+
+Figure~\ref{fig:mesh} plots both examples together with the value for the other meshes.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_02_mesh_dependence.pdf}
+\caption{Dependence of the template value on the mesh for single matrices (Proposition~\ref{prop:nonmono}). (\textbf{a}) $A=\left(\begin{smallmatrix}2&1\\-2&2\end{smallmatrix}\right)$, $\jsr(A)=\sqrt6$: relative excess $\lambda^*(\Phi_K)/\jsr(A)-1$ for $K\le24$, with the divisibility chains $1\mid2\mid4\mid8\mid16$ and $3\mid6\mid12\mid24$, along which the value is nonincreasing by Theorem~\ref{thm:mono}. Open triangles: the exact bounds $\lambda^*(\Phi_2)\le\frac{123}{50}<\frac{247}{100}\le\lambda^*(\Phi_3)$ at $K=2$ and $K=3$. (\textbf{b}) The matrix $B$, $\jsr(B)=1$: $\lambda^*(\Phi_K;B)$ for $K=1,2,3,4,6$, the exact bounds of Proposition~\ref{prop:nonmono} and the exact bound $\lambda^*(\Psi_2;B)\le\frac65$ for the fan $\Psi_2$ of Section~\ref{sec:adapted}, which has the same rays as $\Phi_2$. The curves are numerical: with one mode $\lambda^*=\rho(M)$, computed from floating-point eigenvalues of the lift.}
+\label{fig:mesh}
+\end{figure}
+
+In item (2) no $y\in T(\Phi_1,\lambda)$ with $\lambda<\sqrt2$ has a convex interpolant, by Proposition~\ref{prop:transfer}; hence
+\[
+\lambda^*(\Phi_1)\le\tfrac65<\sqrt2\le\lambda^*_{\mathrm{cvx}}(\Phi_1)
+\]
+for the matrix $B$. For $n=3$, requiring $V_y$ to be convex can therefore strictly increase the value of the template, which is impossible in the plane by Lemma~\ref{lem:planarcvx}. For the stable system $\tfrac45B$ the template on $\Phi_1$ certifies the rate $\tfrac{24}{25}$, while no $y$ on $\Phi_1$ with a convex interpolant certifies a rate below $\tfrac45\sqrt2>1$. Figure~\ref{fig:nonconvex} shows how far the certificate on $\Phi_1$ is from convex.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_03_nonconvex_certificate_B.pdf}
+\caption{The certificate $y$ of Proposition~\ref{prop:nonmono}(2) for $B$ on $\Phi_1$ (rate $\frac65$, exact) has a non-convex interpolant $V_y$. (\textbf{a}) The ratio $V_y/G_y$ on the six facets of the cube, where $G_y\le V_y$ is the gauge~\eqref{eq:gauge}, the maximum of the $18$ facet forms of $\conv\{r/y_r\}$; dots mark the rays, where $V_y=G_y$; logarithmic colour scale from $1$ to the largest computed value. (\textbf{b}) The unit sets $\{G_y=1\}$ and $\{V_y=1\}$ in the plane $x_1+x_3=0$, with the points $r/y_r$ of the rays in that plane. (\textbf{c}) $V_y/G_y$ along that plane; its largest computed value is about $7.14$. At every ray, $(My)_k/y_k=G_y(Br_k)/y_k\in\{0,\frac65\}$ in exact arithmetic. Panels (\textbf{a})--(\textbf{c}) are floating-point evaluations of exact piecewise-linear functions.}
+\label{fig:nonconvex}
+\end{figure}
+
+
+The Freudenthal rule is not the only one that fails. For $n=3$ consider the following nested families of fans, all checked in exact arithmetic to be complete and nested. The octahedral fans $O_K$ have the rays $\{x\in\mathbb Z^3:\|x\|_1=K\}$, and each face of the octahedron $\{\|x\|_1=K\}$ is triangulated by the planes $x_j=c$, $c\in\mathbb Z$; $O_{K'}$ refines $O_K$ if $K$ divides $K'$. The Union Jack fans $U_K$ divide each facet of the cube into square cells of side $1/K$ and each cell into four triangles that join its centre to its sides; $U_{2K}$ refines $U_K$. The barycentric fans $O_1^{(j)}$ are the $j$-fold barycentric subdivisions of $O_1$, the ray of a face being the sum of its rays normalised in $\|\cdot\|_\infty$; $O_1^{(1)}$ has the $26$ rays of $\Phi_1$.
+
+\begin{Proposition}[Other fixed refinement rules]\label{prop:fixed}
+For $n=3$ and the single matrices
+\begin{gather*}
+A_1=\begin{pmatrix}1&-1&-1\\-1&0&0\\0&-1&0\end{pmatrix},\qquad
+A_2=\begin{pmatrix}1&0&1\\-1&0&1\\-1&0&-1\end{pmatrix},\\
+A_3=\begin{pmatrix}-2&1&1\\-2&-1&0\\-1&2&1\end{pmatrix},\qquad
+A_4=\begin{pmatrix}1&0&1\\-2&-1&2\\1&-1&0\end{pmatrix},
+\end{gather*}
+\begin{align*}
+&\lambda^*(O_2;A_1)\le\tfrac{21}{20}<\tfrac65\le\lambda^*(O_4;A_1), &&\lambda^*(O_3;A_2)\le\tfrac1{100}<\tfrac3{10}\le\lambda^*(O_6;A_2),\\
+&\lambda^*(U_1;A_3)\le\tfrac{21}{20}<\tfrac{23}{20}\le\lambda^*(U_2;A_3), &&\lambda^*(O_1^{(1)};A_4)\le\tfrac{4790}{2801}<\tfrac{15245}{8914}\le\lambda^*(O_1^{(2)};A_4).
+\end{align*}
+The matrix $A_2$ is nilpotent, $A_2^3=0$.
+\end{Proposition}
+\begin{proof}
+Each upper bound is a rational $y\ge\mathbf1$ with $My\le ay$ on the coarser fan. Each lower bound is a rational $\mu\ge0$, $\mu\neq0$, with $M^\top\mu\ge b\mu$ on the finer fan, so $\rho(M)\ge b$ by the Collatz--Wielandt bound and $\lambda^*=\rho(M)\ge b$ by Theorem~\ref{thm:spectral}. All were verified in exact arithmetic.
+\end{proof}
+
+On $O_1$, whose rays are $\pm e_j$, every interpolant $V_y(x)=\sum_j|x_j|\,y_{\mathrm{sgn}(x_j)e_j}$ is convex, so $\lambda^*(\Sigma')\le\lambda^*(O_1)$ for every fan $\Sigma'$ that refines $O_1$, by Proposition~\ref{prop:transfer}; the exhaustive computation of Section~\ref{sec:experiments} finds no increase from $O_1$ to $O_2$. Figure~\ref{fig:rules} summarises that computation for all the rules.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_04_refinement_rules.pdf}
+\caption{Exhaustive scan of the $19{,}683$ single matrices with entries in $\{-1,0,1\}$, $n=3$, along the nested families $\Phi_K$, $O_K$, $U_K$ and $O_1^{(j)}$. Grey bars: increases of $\lambda^*=\rho(M)$ flagged in floating point (relative threshold $10^{-8}$). Hatched bars and numbers: increases confirmed by an exact primal certificate on the coarser fan and an exact dual certificate on the finer fan. Flags that could not be confirmed in exact arithmetic are not counted as increases.}
+\label{fig:rules}
+\end{figure}
+ A signed permutation $S$ maps $\Phi_K$ to a fan $S\Phi_K$ with $\lambda^*(S\Phi_K;A)=\lambda^*(\Phi_K;S^{-1}AS)$. The value for a fixed matrix may change, but the reoriented rule is monotone for every family if and only if the Freudenthal rule is; reorienting it therefore does not restore monotonicity.
+
+Algorithm~\ref{alg:three} is not affected by Proposition~\ref{prop:nonmono}: it returns at the first level that certifies stability, and Theorem~\ref{thm:three} uses only Theorem~\ref{thm:conv}. The example $\tfrac45B$ shows, however, that for $n=3$ a dual certificate at rate $1$ on $\Phi_2$ can coexist with a stability certificate on $\Phi_1$: a certificate of template infeasibility on a finer fan does not exclude a stability certificate on a coarser one. Termination off the boundary does not depend on the choice $K=2^{k-1}$; by Corollary~\ref{cor:conv} it holds for any sequence of meshes tending to infinity.
+
+\subsection{Refinements that preserve the value}\label{sec:adapted}
+
+For a set $R\subset\Q^n$ of rays with pairwise distinct directions and conic hull $\R^n$, let $\mathfrak F(R)$ be the set of fans (complete simplicial fans, as above) whose set of ray directions is exactly $R$, let $G_y$ be the gauge~\eqref{eq:gauge} of $y\in\R^R$, $y\gg0$, and let
+\[
+\Lambda(R)=\inf\{\lambda\ge0:\ \text{there is } y\gg0 \text{ with } G_y(A_ir)\le\lambda y_r \text{ for all } i \text{ and } r\in R\}.
+\]
+For fixed $y$, $G_y(A_ir)$ is the smallest value of the row of $r$ over all nonnegative representations on $R$; hence $\Lambda(R)$ is the infimum of the values of the template over all nonnegative representations on $R$. It depends on $\cA$, which we write as $\Lambda(R;\cA)$ when needed.
+
+\begin{Theorem}[Adapted fans]\label{thm:adapted}
+Let $R$ be as above.
+\begin{enumerate}
+\item If $y\gg0$ and $G_y(A_ir)\le\lambda y_r$ for all $i$ and $r\in R$, then $G_y(A_ix)\le\lambda G_y(x)$ for all $x$, and there is $\Sigma_y\in\mathfrak F(R)$ such that the vector $y^\sharp_r=G_y(r)$ satisfies $V^{\Sigma_y}_{y^\sharp}=G_y$ and $M_i^{\Sigma_y}y^\sharp\le\lambda y^\sharp$; a positive multiple of $y^\sharp$ lies in $T(\Sigma_y,\lambda)$. If $y$ is rational, so is $y^\sharp$.
+\item $\mathfrak F(R)$ is finite and nonempty, and $\Lambda(R)=\min_{\Sigma\in\mathfrak F(R)}\lambda^*(\Sigma)=\min_{\Sigma\in\mathfrak F(R)}\lambda^*_{\mathrm{cvx}}(\Sigma)$.
+\item If $R\subseteq R'$, then $\Lambda(R')\le\Lambda(R)$.
+\end{enumerate}
+In particular, if $R_K$ denotes the rays of $\Phi_K$, then $\Lambda(R_{K'})\le\Lambda(R_K)$ whenever $K$ divides $K'$, in every dimension, and $\jsr(\cA)\le\Lambda(R_K)\le\lambda^*(\Phi_K)\to\jsr(\cA)$.
+\end{Theorem}
+\begin{proof}
+(1) For $x\in\R^n$ let $c\ge0$ be optimal in~\eqref{eq:gauge}. Since $G_y$ is subadditive and positively homogeneous, $G_y(A_ix)\le\sum_rc_rG_y(A_ir)\le\lambda\sum_rc_ry_r=\lambda G_y(x)$. Let $P=\conv\{r/y_r\}$, whose gauge is $G_y$, and $q_r=r/G_y(r)\in\partial P$. Since $r/y_r=(G_y(r)/y_r)\,q_r$ with $0<G_y(r)/y_r\le1$ and $0$ is interior to $\conv\{q_r\}$, we have $P=\conv\{q_r: r\in R\}$. Triangulate the boundary complex of $P$ with its vertices, for example by a pulling triangulation~\cite{deloera2010}, and insert the remaining points $q_r$ one at a time by stellar subdivision of the simplex that contains $q_r$ in its relative interior. The result is a triangulation of $\partial P$ with vertex set $\{q_r\}$ whose simplices lie in faces of $P$; the cones over its simplices form $\Sigma_y\in\mathfrak F(R)$. $G_y$ is linear on the cone over each facet of $P$, hence on every cone of $\Sigma_y$, and equals $y^\sharp$ at the rays, so $V^{\Sigma_y}_{y^\sharp}=G_y$ and $(M^{\Sigma_y}_iy^\sharp)_r=G_y(A_ir)\le\lambda G_y(r)=\lambda y^\sharp_r$. For rational $y$, each $G_y(r)$ is the value of a linear program with rational data, hence rational.
+
+(2) Every cone of a fan in $\mathfrak F(R)$ is spanned by $n$ elements of $R$, so $\mathfrak F(R)$ is finite; it is nonempty by (1) with $y=\mathbf1$ and $\lambda$ large. If $\Sigma\in\mathfrak F(R)$ and $y\in T(\Sigma,\lambda)$, then $G_y\le V_y$ (Remark~\ref{rem:convexity}) gives $G_y(A_ir_k)\le(M^\Sigma_iy)_k\le\lambda y_k$, so $\Lambda(R)\le\lambda^*(\Sigma)\le\lambda^*_{\mathrm{cvx}}(\Sigma)$. For $\lambda>\Lambda(R)$, (1) gives $\Sigma\in\mathfrak F(R)$ with $\lambda^*_{\mathrm{cvx}}(\Sigma)\le\lambda$. As $\mathfrak F(R)$ is finite, $\min_\Sigma\lambda^*_{\mathrm{cvx}}(\Sigma)\le\Lambda(R)$.
+
+(3) Let $y$ be as in (1) on $R$ and put $z_r=G_y(r)$ for $r\in R'$. The points $r/z_r$ lie in $\partial P$ and include the points $q_r$, $r\in R$, so $\conv\{r/z_r: r\in R'\}=P$ and $G_z=G_y$. By (1), $G_z(A_ir)\le\lambda G_z(r)=\lambda z_r$, hence $\Lambda(R')\le\lambda$.
+
+The final statement follows from (3), from $\jsr(\cA)\le\Lambda(R_K)$ (Lemma~\ref{lem:gauge} and (1)), from (2) with $\Phi_K\in\mathfrak F(R_K)$, and from Corollary~\ref{cor:conv}(3).
+\end{proof}
+
+For the matrix $B$ of Proposition~\ref{prop:nonmono}, the certificate $y$ on $\Phi_1$ at rate $\frac65$ gives a polytope $P$ with $18$ facets, all $26$ points $r/y_r$ on its boundary, and an adapted fan $\Sigma_y$ with the $26$ rays of $\Phi_1$ and $48$ cones. Inserting the rays of $\Phi_2$ by stellar subdivision gives a fan $\Psi_2\in\mathfrak F(R_2)$ that refines $\Sigma_y$, on which $z=G_y$ satisfies $M^{\Psi_2}z\le\frac65z$ in exact arithmetic. Hence
+\[
+\lambda^*(\Psi_2;B)\le\tfrac65<\sqrt2\le\lambda^*(\Phi_2;B),
+\]
+two fans with the same $98$ rays: the increase in Proposition~\ref{prop:nonmono} is caused by the triangulation, not by the rays. Figure~\ref{fig:adapted} compares the two triangulations.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_05_adapted_fan_B.pdf}
+\caption{Two fans with the same $98$ rays ($n=3$), drawn facet by facet through the radial projection of their cones onto the boundary of the cube. Top: $\Phi_2$, with $\lambda^*(\Phi_2;B)\ge\sqrt2$. Bottom: the fan $\Psi_2$, obtained from the certificate of $B$ on $\Phi_1$ by triangulating the faces of $\conv\{r/y_r\}$ and inserting the other rays of $\Phi_2$ by stellar subdivision, with $\lambda^*(\Psi_2;B)\le\frac65$ (exact). Both fans have $192$ cones and $288$ edges; $105$ edges of each are not edges of the other.}
+\label{fig:adapted}
+\end{figure}
+
+
+The adapted fan $\Sigma_y$ depends on $\cA$ through $y$. A refinement that preserves every gauge $G_y$ at once removes this dependence.
+
+\begin{Lemma}[Arrangement of a ray set]\label{lem:arrangement}
+Let $n\ge2$, let $R$ be as above, and let $\mathcal H(R)$ be the complete fan of the central hyperplane arrangement formed by the hyperplanes $\mathrm{span}\,S$, where $S\subseteq R$ is linearly independent with $|S|=n-1$. Then $\mathcal H(R)$ refines every fan whose rays lie in $R$, and for every $y\gg0$ the gauge $G_y$ is linear on every cone of $\mathcal H(R)$.
+\end{Lemma}
+\begin{proof}
+A codimension-one face of a cone of a fan with rays in $R$ is spanned by $n-1$ linearly independent rays of $R$, so it lies in a hyperplane of the arrangement. An open chamber of the arrangement is connected and meets none of these faces, so it lies in the interior of one maximal cone of the fan; taking closures, every cone of $\mathcal H(R)$ lies in a cone of the fan. For the second statement, the maximal domains of linearity of $G_y$ are the cones over the facets of $P=\conv\{r/y_r\}$, and two of them meet in the cone over a ridge (a face of dimension $n-2$) of $P$. A ridge contains $n-1$ affinely independent vertices $r_{s_l}/y_{s_l}$ of $P$; they lie in an affine hyperplane that avoids $0$, so $r_{s_1},\dots,r_{s_{n-1}}$ are linearly independent, and the cone over the ridge lies in their span, a hyperplane of the arrangement. Hence no open chamber meets two domains of linearity, and $G_y$ is linear on the closure of every chamber.
+\end{proof}
+
+The common refinement of all fans with a given set of rays is a standard object of computational polyhedral geometry (it is computed, for example, by the function \texttt{ccRefinement} of the package of~\cite{birkner2009}); the arrangement $\mathcal H(R)$ refines it. Our use of it is the following consequence for the template.
+
+\begin{Theorem}[A monotone hierarchy on cubical grids]\label{thm:universal}
+Let $n\ge2$ and $K_1\ge1$. There are integers $K_1\mid K_2\mid\cdots$ with $K_{j+1}\ge2K_j$ and fans $\Sigma_j\in\mathfrak F(R_{K_j})$, depending only on $n$ and $K_1$, such that $\Sigma_{j+1}$ refines $\Sigma_j$ and, for every finite family $\cA\subset\Q^{n\times n}$,
+\[
+\lambda^*(\Sigma_{j+1};\cA)\le\Lambda(R_{K_j};\cA)\le\lambda^*(\Sigma_j;\cA),\qquad \lambda^*(\Sigma_j;\cA)\to\jsr(\cA)\quad(j\to\infty).
+\]
+\end{Theorem}
+\begin{proof}
+Let $\Sigma_1=\Phi_{K_1}$. Given $\Sigma_j\in\mathfrak F(R_{K_j})$, the arrangement $\mathcal H(R_{K_j})$ contains the hyperplanes $x_a=\pm x_b$, spanned by $e_a\pm e_b$ and the $e_c$, $c\ne a,b$, which lie in $R_{K_j}$; hence each of its cones lies in the cone over one facet of the cube and meets the boundary of the cube in a convex polytope with rational vertices. These polytopes form a polyhedral complex $\mathcal C_j$ on the boundary of the cube. Let $D_j$ be the least common multiple of the denominators of the coordinates of the vertices of $\mathcal C_j$, and $K_{j+1}=\mathrm{lcm}(2K_j,D_j)$; then $K_j\mid K_{j+1}$ and $K_{j+1}\ge2K_j$. Triangulate $\mathcal C_j$ without new vertices, for example by pulling its vertices in a fixed global order~\cite{deloera2010}, and insert every remaining point of $K_{j+1}^{-1}\mathbb Z^n$ on the boundary of the cube by stellar subdivision of the simplex that contains it in its relative interior. The cones over the resulting simplices form $\Sigma_{j+1}\in\mathfrak F(R_{K_{j+1}})$, and each of its cones lies in a cone of $\mathcal H(R_{K_j})$, which by Lemma~\ref{lem:arrangement} lies in a cone of $\Sigma_j$.
+
+Let $\lambda>\Lambda(R_{K_j})$ and let $y$ be as in Theorem~\ref{thm:adapted}(1) on $R_{K_j}$. By Lemma~\ref{lem:arrangement}, $G_y$ is linear on every cone of $\mathcal H(R_{K_j})$, hence of $\Sigma_{j+1}$, so $z_t=G_y(r'_t)$ on the rays of $\Sigma_{j+1}$ has interpolant $G_y$ and $(M^{\Sigma_{j+1}}_iz)_t=G_y(A_ir'_t)\le\lambda z_t$. Thus $\lambda^*(\Sigma_{j+1})\le\lambda$, and $\lambda^*(\Sigma_{j+1})\le\Lambda(R_{K_j})$. The inequality $\Lambda(R_{K_j})\le\lambda^*(\Sigma_j)$ is Theorem~\ref{thm:adapted}(2). Finally $\jsr(\cA)\le\lambda^*(\Sigma_{j+1})\le\Lambda(R_{K_j})\le\lambda^*(\Phi_{K_j})$, and the right-hand side tends to $\jsr(\cA)$ by Corollary~\ref{cor:conv}(3), because $K_j\to\infty$.
+\end{proof}
+
+For $n=3$ and $K_1=1$, $\mathcal H(R_1)$ has $25$ planes and $336$ cells; the primitive vectors of its $194$ vertices have $\|\cdot\|_\infty\in\{1,2,3,5\}$, so every vertex lies in $R_{30}$ and $K_2=\mathrm{lcm}(2,30)=30$. Figure~\ref{fig:arrangement} shows $\mathcal H(R_1)$ on one facet.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\linewidth]{figures/fig_06_arrangement_R1.pdf}
+\caption{The arrangement $\mathcal H(R_1)$ for $n=3$ on the facet $x_3=1$: traces of its $25$ planes and the vertices on this facet, marked by the $\infty$-norm of their primitive integer direction $d$; $56$ of the $336$ cells lie over this facet. The least common multiple $30$ of the norms gives $K_2=30$ in Theorem~\ref{thm:universal}. Every vertex with $\|d\|_\infty>1$ on this facet is a crossing of two $2$-dimensional cones spanned by rays of $R_1$ (Proposition~\ref{prop:crossing}); $(1,1,2)$ is one of the witnesses of Corollary~\ref{cor:thirty}. Exact enumeration.}
+\label{fig:arrangement}
+\end{figure}
+ Triangulating each cell with exactly the points of $R_{30}$ that it contains gives a fan in $\mathfrak F(R_{30})$ with $21{,}602$ rays and $43{,}200$ cones that refines $\Phi_1$; for the matrix $B$, the values $z=G_y$ satisfy $Mz\le\frac65z$ on it in exact arithmetic. The construction is an existence result: the first step replaces the $98$ rays of $\Phi_2$ by $21{,}602$, and $K_{j+1}$ is determined by the arrangement, not prescribed. By Corollary~\ref{cor:thirty} below, no fan with rays $R_{K'}$ satisfies $\lambda^*(\Sigma;\cA)\le\Lambda(R_1;\cA)$ for every family unless $30$ divides $K'$; for $K_1=1$ the mesh $K_2=30$ is therefore the smallest possible in Theorem~\ref{thm:universal}. Triangulations adapted to a system have been used to reduce the number of simplices in the continuous piecewise affine method~\cite{giesl2021}; Theorem~\ref{thm:adapted} adapts the triangulation to a certificate instead.
+
+\subsection{Prescribed meshes}\label{sec:prescribed}
+
+Theorem~\ref{thm:universal} chooses each mesh from the arrangement of the previous level. We call fans $\Sigma_1,\Sigma_2,\dots$ \emph{universally monotone} if $\lambda^*(\Sigma_{j+1};\cA)\le\lambda^*(\Sigma_j;\cA)$ for every $j$ and every finite family $\cA\subset\Q^{n\times n}$. Two statements have to be kept apart. Along any prescribed sequence $K_1\mid K_2\mid\cdots$ the best values $\Lambda(R_{K_j};\cA)$ are nonincreasing (Theorem~\ref{thm:adapted}). The question is whether fixed fans $\Sigma_j\in\mathfrak F(R_{K_j})$ attain a nonincreasing sequence of values for every family at once. This subsection proves that universally monotone transitions from centrally symmetric fans are refinements, gives an arithmetic obstruction to matching the optimal coarse value $\Lambda(R_K)$ with a single fan, and refutes every nested, level-independent cell rule of period two in dimension three.
+
+Rank-one families are the main tool. Let $h$ be the gauge of a rational, centrally symmetric polytope with $0$ in its interior, written as $h(x)=\max_{\phi\in S_\phi}|\phi^\top x|$ with a finite set $S_\phi\subset\Q^n$ that contains the facet forms, and let $S_v\subset\Q^n$ be finite and nonempty, with $S_v=-S_v$ and $h(v)=1$ for $v\in S_v$. Put $\cA(h,S_v)=\{v\phi^\top: v\in S_v,\ \phi\in S_\phi\}$. For a fan $\Sigma$, $I_\Sigma[h]$ denotes the function that is linear on every cone of $\Sigma$ and equals $h$ at the rays.
+
+\begin{Lemma}[Rank-one families]\label{lem:rankone}
+For every fan $\Sigma$ with ray set $R$, $\jsr(\cA(h,S_v))=1$,
+\[
+\lambda^*(\Sigma;\cA(h,S_v))=\max_{v\in S_v}I_\Sigma[h](v),\qquad \Lambda(R;\cA(h,S_v))=\max_{v\in S_v}G_{h|R}(v),
+\]
+where $G_{h|R}$ is the gauge~\eqref{eq:gauge} of the values $h(r)$, $r\in R$; if the vertices of the unit ball of $h$ lie on rays of $R$, then $\Lambda(R;\cA(h,S_v))=1$. If $v$ lies in the relative interior of a cone $C$ of $\Sigma$, then $I_\Sigma[h](v)\ge h(v)$, with equality if and only if $h$ is linear on $C$.
+\end{Lemma}
+\begin{proof}
+$h(v\phi^\top x)=|\phi^\top x|\le h(x)$, so $\jsr\le1$, and for $v\in S_v$ some $\phi\in S_\phi$ has $|\phi^\top v|=1$, an eigenvalue of $v\phi^\top$. Let $y\gg0$. For a ray $r$, $V_y(v\phi^\top r)=|\phi^\top r|\,V_y(\pm v)$ and both signs occur in $S_v$, so the largest entry of row $r$ over the family is $a(y)h(r)$ with $a(y)=\max_{v\in S_v}V_y(v)$; hence the least rate for $y$ is $a(y)c(y)$ with $c(y)=\max_rh(r)/y_r$. The vector $z=c(y)y$ is at least $h$ on the rays and $V$ is monotone in its values, so $a(y)c(y)=a(z)\ge\max_vI_\Sigma[h](v)$, with equality for $y_r=h(r)$. The same argument with $G_y$, which is also monotone in $y$, gives the formula for $\Lambda$, and $G_{h|R}=h$ when the vertices of the unit ball lie on rays of $R$. Finally, let $v=\sum_l\beta_lr_l$ with $\beta_l>0$ over the rays of $C$ and let $\psi\le h$ be linear with $\psi(v)=h(v)$. Then $I_\Sigma[h](v)-h(v)=\sum_l\beta_l(h(r_l)-\psi(r_l))\ge0$; equality forces $h(r_l)=\psi(r_l)$ for all $l$, and then subadditivity gives $h\le\psi\le h$ on $C$.
+\end{proof}
+
+\begin{Proposition}[Antipodal fans and nesting]\label{prop:nesting}
+Let $\Sigma$ be a fan.
+\begin{enumerate}
+\item $\lambda^*(-\Sigma;\cA)=\lambda^*(\Sigma;\cA)$ for every family $\cA$.
+\item If $\Sigma=-\Sigma$, a fan $\Sigma'$ refines $\Sigma$ if and only if $\lambda^*(\Sigma';\cA)\le\lambda^*(\Sigma;\cA)$ for every family $\cA$ of Lemma~\ref{lem:rankone}.
+\end{enumerate}
+\end{Proposition}
+\begin{proof}
+(1) If $A_ir_s=\sum_tm_{st}r_t$ is the representation in $\Sigma$, then $A_i(-r_s)=\sum_tm_{st}(-r_t)$ is the representation in $-\Sigma$, so the lifts coincide after relabelling the rays.
+
+(2) If $\Sigma'$ refines $\Sigma$, then $h(r')\le I_\Sigma[h](r')$ at every ray $r'$ of $\Sigma'$ by convexity, and $I_\Sigma[h]$ is linear on every cone of $\Sigma'$, so $I_{\Sigma'}[h]\le I_\Sigma[h]$; Lemma~\ref{lem:rankone} gives the inequality. Conversely, if $\Sigma'$ does not refine $\Sigma$, a cone $W=\mathrm{cone}\{a_1,\dots,a_{n-1}\}$ of $\Sigma$ of dimension $n-1$ meets the interior of a maximal cone $C'$ of $\Sigma'$; choose a rational $v\in\mathrm{relint}\,W\cap\mathrm{int}\,C'$. Let $\ell$ be the rational linear form with $\ell(a_k)=1$ for all $k$, and let $P$ be the convex hull of the points $\pm a_k$ and $\pm\varepsilon r$ for the other rays $r$ of $\Sigma$, with $\varepsilon>0$ rational and $|\ell(\varepsilon r)|<1$. Then $\conv\{a_1,\dots,a_{n-1}\}=P\cap\{\ell=1\}$ is a face of dimension $n-2$ of $P$, so the gauge $h$ of $P$ is linear on $W$ and on $-W$ and is not linear on any neighbourhood of $v$. Scale $v$ so that $h(v)=1$ and take $S_v=\{\pm v\}$. Since $W$ and $-W$ are cones of $\Sigma$, Lemma~\ref{lem:rankone} gives $\lambda^*(\Sigma;\cA(h,S_v))=1$, while $h$ is not linear on $C'$ and $\lambda^*(\Sigma';\cA(h,S_v))\ge I_{\Sigma'}[h](v)>1$.
+\end{proof}
+
+In a universally monotone sequence, each fan therefore refines its predecessor whenever the predecessor is centrally symmetric, as $\Phi_K$ is; cell rules with independent choices on opposite facets need not give centrally symmetric fans. Part~(1) shows that symmetry cannot be dropped: if $\Sigma\neq-\Sigma$, the fans $\Sigma$ and $-\Sigma$ have the same values for every family, and neither need refine the other. By the first half of the proof of~(2), rank-one families never detect an increase along nested fans; the increases of Propositions~\ref{prop:nonmono} and~\ref{prop:fixed} need other families. For example, the fan $\Psi_2$ of Section~\ref{sec:adapted}, which improves on $\Phi_2$ for the matrix $B$, does not refine $\Phi_1$; for the edge $W=\mathrm{cone}\{(1,0,-1),(1,0,0)\}$ of $\Phi_1$ and $v=(1,0,-\frac23)$, normalised by $h$, the construction above gives $\lambda^*(\Phi_1;\cA)=1<7=\lambda^*(\Psi_2;\cA)$ in exact arithmetic.
+
+The second necessary condition concerns the first inequality of Theorem~\ref{thm:universal}.
+
+\begin{Proposition}[Crossing walls]\label{prop:crossing}
+Let $n=3$, let $R=-R\subset\Q^3\setminus\{0\}$ be finite with positive hull $\R^3$, let $\Sigma'$ be a complete rational simplicial fan, and let $a,b,c,e\in R$ be such that $\mathrm{cone}\{a,b\}$ and $\mathrm{cone}\{c,e\}$ span distinct planes and their relative interiors meet in a ray $\ell$. If $\ell$ is not a ray of $\Sigma'$, there is a family $\cA$ of Lemma~\ref{lem:rankone} with
+\[
+\lambda^*(\Sigma';\cA)>1=\Lambda(R;\cA)=\jsr(\cA).
+\]
+\end{Proposition}
+\begin{proof}
+Let $h_1$ be the gauge of the polytope of the proof of Proposition~\ref{prop:nesting}(2) built from the edge $[a,b]$ and the rays of $R$, and $h_2$ the one built from $[c,e]$. The vertices of their unit balls lie on rays of $R$, so $\Lambda(R;\cA(h_k,\cdot))=1$ by Lemma~\ref{lem:rankone}. Let $d\in\ell$ be rational and nonzero, $v_k=d/h_k(d)$, $\cA_k=\cA(h_k,\{\pm v_k\})$, and let $F$ be the cone of $\Sigma'$ that contains $d$ in its relative interior; $\dim F\ge2$ because $\ell$ is not a ray of $\Sigma'$. If $\lambda^*(\Sigma';\cA_k)=1$, then $h_k$ is linear on $F$ by Lemma~\ref{lem:rankone}. Let $\phi_k^+\ne\phi_k^-$ be the linear forms of the two facets of the unit ball of $h_k$ that contain the edge spanning the $k$-th cone; then $h_k\ge\phi_k^\pm$ and $\phi_k^+(d)=\phi_k^-(d)=h_k(d)$. If $h_k$ is linear on $F$, the nonnegative linear functions $h_k-\phi_k^\pm$ on $F$ vanish at the relative interior point $d$, hence on all of $F$, and $F\subseteq\ker(\phi_k^+-\phi_k^-)$, the plane of the $k$-th cone. If this held for $k=1,2$, then $F$ would lie in the intersection of the two planes, which is the line through $\ell$, contradicting $\dim F\ge2$. Hence $\lambda^*(\Sigma';\cA_k)>1$ for $k=1$ or $k=2$.
+\end{proof}
+
+\begin{Corollary}[A divisibility condition]\label{cor:thirty}
+Let $n=3$ and $K\ge1$. If a fan $\Sigma'\in\mathfrak F(R_{K'})$ satisfies $\lambda^*(\Sigma';\cA)\le\Lambda(R_K;\cA)$ for every finite family $\cA$, then $30$ divides $K'$. In particular, no fan with rays $R_{2^m}$ has this property.
+\end{Corollary}
+\begin{proof}
+A primitive integer direction $d$ lies in $R_{K'}$ if and only if $\|d\|_\infty$ divides $K'$. The rays of $R_1\subseteq R_K$ give crossings as in Proposition~\ref{prop:crossing} with primitive directions of norm $2$, $3$ and $5$:
+\[
+(1,1,2)=(-1,-1,0)+2(1,1,1)=(-1,1,0)+2(1,0,1),
+\]
+\[
+(-3,-2,-1)=2(-1,-1,-1)+(-1,0,1)=2(-1,-1,0)+(-1,0,-1),
+\]
+\[
+(5,3,1)=2(1,0,-1)+3(1,1,1)=(1,-1,1)+4(1,1,0).
+\]
+If $30\nmid K'$, one of these directions is not a ray of $\Sigma'$, and Proposition~\ref{prop:crossing} with $R=R_K$ gives a family with $\lambda^*(\Sigma';\cA)>\Lambda(R_K;\cA)$.
+\end{proof}
+
+For $K=1$ the condition is sharp: the fan with rays $R_{30}$ of Theorem~\ref{thm:universal} satisfies $\lambda^*(\Sigma_2;\cA)\le\Lambda(R_1;\cA)$ for every family. We do not know whether $30\mid K'$ suffices for $K>1$.
+
+An exact enumeration finds $168$ such crossing directions for $R_1$ outside $R_1$, with primitive norms $2$, $3$ and $5$ ($48$, $72$ and $48$ directions). For the direction $(-3,-2,-1)$, the larger of the two values $I_\Sigma[h_k](d)/h_k(d)$ equals $\frac{29}{9}$, $\frac{19}{9}$ and $\frac{14}{9}$ on $\Phi_1$, $\Phi_2$ and $\Phi_4$. Corollary~\ref{cor:thirty} does not refute universal monotonicity along dyadic meshes: it compares $\lambda^*(\Sigma')$ with $\Lambda(R_K)$, not with the value of a particular coarse fan.
+
+We now turn to \emph{cell rules}: fans with ray set exactly $R_K$ in which every grid cell of side $1/K$ of a facet of the cube is split by one of its two diagonals. Index the cells of a facet by the integer coordinates $(i,j)$ of their lower corners in the facet coordinates scaled by $K$, and call the diagonal through that corner positive. A rule that uses the same pattern of period two at every level and is nested must be, on each facet, constant positive, constant negative, or the \emph{checkerboard} rule, positive exactly when $i+j$ is even. The checkerboard fans $C_K$ are nested, and $C_{2K}$ refines every fan of mesh $1/K$ that splits each cell by a diagonal, $\Phi_K$ included: the four subcells of a coarse cell carry both coarse diagonals. The constant positive rule on all facets is $\Phi_K$.
+
+\begin{Proposition}[Periodic rules of period two]\label{prop:periodic}
+For $n=3$, each of the $3^6=729$ nested, level-independent cell rules of period two defined above (one of the three patterns on each facet) increases the value from $K=1$ to $K=2$ for one of the matrices
+\[
+A_5=\begin{pmatrix}-2&-2&-1\\1&0&2\\-2&-2&1\end{pmatrix},\qquad A_5'=\begin{pmatrix}-2&-2&1\\1&0&-2\\2&2&1\end{pmatrix}.
+\]
+For the checkerboard rule, $\lambda^*(C_1;A_5)\le\frac{201}{100}<\frac{101}{50}\le\lambda^*(C_2;A_5)$.
+\end{Proposition}
+\begin{proof}
+For every rule, a rational $y\gg0$ with $M y\le ay$ on the fan of level $1$ and a rational $\mu\ge0$, $\mu\neq0$, with $M^\top\mu\ge b\mu$ on the fan of level $2$, with $a<b$, were verified in exact arithmetic; $\lambda^*\le a$ and $\lambda^*\ge b$ follow as in Proposition~\ref{prop:fixed}. The matrix $A_5$ serves $648$ rules and $A_5'$, its conjugate by a signed permutation, the other $81$.
+\end{proof}
+
+Figure~\ref{fig:checker} shows the checkerboard rule and the certified increases for all $729$ rules.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_07_checkerboard_period_two.pdf}
+\caption{(\textbf{a}), (\textbf{b}) The checkerboard rule on the facet $x_3=1$: $C_1$ and $C_2$. The fan $C_2$ contains the edges of $C_1$ and both diagonals of every coarse cell, in particular those of $\Phi_1$. (\textbf{c}) For each of the $729$ rules of Proposition~\ref{prop:periodic}, the relative gap $b/a-1$ between the exact upper bound $a$ on the value at level~$1$ and the exact lower bound $b$ at level~$2$, stacked by the certifying matrix ($A_5$ for $648$ rules, $A_5'$ for $81$). All gaps are positive, between $0.29\%$ and $0.74\%$; the checkerboard rule has $a=\frac{201}{100}$ and $b=\frac{101}{50}$.}
+\label{fig:checker}
+\end{figure}
+
+\begin{Remark}[Comparing two fixed fans]\label{rem:decidable}
+If $\lambda^*(\Sigma';\cA)>\lambda^*(\Sigma;\cA)$ for some family, then also for a subfamily with at most $N'$ matrices, $N'$ the number of rays of $\Sigma'$: by Theorem~\ref{thm:spectral} the value on $\Sigma'$ is attained by a row selection that uses at most $N'$ modes, and removing the other modes does not increase the value on $\Sigma$. Since the lifts depend piecewise linearly on the entries of the matrices, the existence of such a family with $m\le N'$ modes is a sentence of the existential theory of the reals, and whether $\Sigma'$ is universally no worse than $\Sigma$ is decidable in principle. We do not have a practical procedure.
+\end{Remark}
+
+What remains unresolved here, for $n\ge3$, is whether some sequence of fans $\Sigma_j\in\mathfrak F(R_{2^{j-1}})$ is universally monotone, more generally which mesh sequences other than those of Theorem~\ref{thm:universal} admit universally monotone fans, and whether some periodic rule of larger period, or one whose pattern depends on the level, is universally monotone. Proposition~\ref{prop:nesting} reduces the question to nested sequences when the fans are centrally symmetric, and Corollary~\ref{cor:thirty} shows that such a sequence cannot work by matching $\Lambda(R_{K_j})$ at each level unless $30$ divides every $K_{j+1}$.

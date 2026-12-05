@@ -1,0 +1,54 @@
+\section{Completeness in every dimension with an explicit fan size}\label{sec:convergence}
+
+For a gauge $N$ (positively homogeneous, subadditive and positive away from $0$) let $N_{\max}=\max_{\|u\|_\infty=1}N(u)$, $N_{\min}=\min_{\|u\|_\infty=1}N(u)$ and $\kappa(N)=N_{\max}/N_{\min}$.
+
+\begin{Theorem}[Quantitative completeness]\label{thm:conv}
+Let $N$ be a gauge with $N(A_ix)\le\lambda N(x)$ for all $i$ and $x$. Then, for every $K\ge1$, the vector $y_s=N(r_s)$ on $\Phi_K$ satisfies $M_iy\le\lambda(1+\kappa(N)/K)\,y$. Hence
+\[
+\lambda^*(\Phi_K)\le\lambda\Big(1+\frac{\kappa(N)}{K}\Big).
+\]
+\end{Theorem}
+\begin{proof}
+Fix a ray $r_k$ and a mode $i$, and let $z=A_ir_k$. If $z=0$ the $k$-th row of $M_i$ is zero and there is nothing to prove. Otherwise let $u=z/\|z\|_\infty$, let $\Delta=\conv\{r_{s_0},\dots,r_{s_{n-1}}\}$ be the simplex used in Definition~\ref{def:PhiK} and $\beta$ the barycentric coordinates of $u$. Every point of $\Delta$ lies on the same facet of the cube and in one grid cell of side $1/K$, so $\|r_{s_l}-u\|_\infty\le1/K$. Since $|N(a)-N(b)|\le\max\{N(a-b),N(b-a)\}\le N_{\max}\|a-b\|_\infty$,
+\[
+(M_iy)_k=\|z\|_\infty\sum_l\beta_lN(r_{s_l})\le\|z\|_\infty\Big(N(u)+\frac{N_{\max}}{K}\Big)\le\|z\|_\infty N(u)\Big(1+\frac{\kappa(N)}{K}\Big),
+\]
+using $N(u)\ge N_{\min}$. Finally $\|z\|_\infty N(u)=N(A_ir_k)\le\lambda N(r_k)=\lambda y_k$. As $y\gg0$, a positive multiple of $y$ satisfies $y\ge\mathbf1$; if $y$ is not rational, rational vectors close to $y$ satisfy the inequalities at every rate larger than $\lambda(1+\kappa/K)$, which suffices for the bound on the infimum $\lambda^*(\Phi_K)$.
+\end{proof}
+
+\begin{Corollary}\label{cor:conv}
+\begin{enumerate}
+\item If $\jsr(\cA)<1$, choose any gauge $N$ with $N(A_ix)\le\lambda N(x)$, $\lambda<1$; then $\lambda^*(\Phi_K)<1$ for every $K>\kappa(N)\lambda/(1-\lambda)$.
+\item If $\cA$ is irreducible with extremal norm $N_e$, then $\jsr(\cA)\le\lambda^*(\Phi_K)\le\jsr(\cA)\,(1+\kappa(N_e)/K)$ for all $K$.
+\item For every $\cA$, $\lambda^*(\Phi_K)\to\jsr(\cA)$ as $K\to\infty$.
+\end{enumerate}
+\end{Corollary}
+\begin{proof}
+(1) and (2) are Theorem~\ref{thm:conv} with Theorem~\ref{thm:spectral}. For (3) apply Theorem~\ref{thm:conv} to a norm with rate $\jsr(\cA)+\varepsilon$~\cite{rota1960} and let $\varepsilon\to0$.
+\end{proof}
+
+The bound in Corollary~\ref{cor:conv}(1) involves an unknown gauge. The following variant uses only quantities computable in rational arithmetic from $\cA$.
+
+\begin{Proposition}[A computable fan size]\label{cor:computable}
+Let $\lambda\in\Q$, $0<\lambda<1$, let $c_j=\max_{|w|=j}\|A_w\|_\infty$ (with $c_0=1$), and suppose $c_b\le\lambda^b$ for some $b\ge1$. Put $C_b=\max_{0\le j<b}c_j\lambda^{-j}$ and
+\[
+W_b(x)=\max_{0\le j<b}\ \max_{|w|=j}\ \lambda^{-j}\|A_wx\|_\infty .
+\]
+Then $W_b$ is a polyhedral norm with rational data, $\|x\|_\infty\le W_b(x)\le C_b\|x\|_\infty$ and $W_b(A_ix)\le\lambda W_b(x)$ for all $i$ and $x$. Consequently $\lambda^*(\Phi_K)\le\lambda(1+C_b/K)$ for every $K$, and $\lambda^*(\Phi_K)<1$ for every integer $K>C_b\lambda/(1-\lambda)$. Such a $b$ exists whenever $\jsr(\cA)<\lambda$.
+\end{Proposition}
+\begin{proof}
+$W_b$ is a finite maximum of seminorms and is at least $\|x\|_\infty$ (empty word), hence a norm; it is polyhedral with rational data because each term is a maximum of absolute values of rational linear forms. The upper bound follows from $\|A_wx\|_\infty\le c_j\|x\|_\infty$. For a mode $i$ and a word $w$ with $|w|=j$: if $j+1<b$, the word $(i,w)$, whose product is $A_wA_i$, appears in $W_b(x)$, so $\lambda^{-j}\|A_wA_ix\|_\infty\le\lambda W_b(x)$; if $j=b-1$, then $\lambda^{-(b-1)}\|A_wA_ix\|_\infty\le\lambda^{-(b-1)}c_b\|x\|_\infty\le\lambda\|x\|_\infty\le\lambda W_b(x)$. Hence $W_b(A_ix)\le\lambda W_b(x)$ and $\kappa(W_b)\le C_b$, and Theorem~\ref{thm:conv} applies. If $\jsr(\cA)<\lambda$, then $c_j^{1/j}\to\jsr(\cA)$, so $c_b<\lambda^b$ for some $b$.
+\end{proof}
+
+The condition $c_b\le\lambda^b$ already certifies $\jsr(\cA)\le\lambda$ by itself; this is classical. What Proposition~\ref{cor:computable} adds is an explicit fan size, computed in rational arithmetic before any linear program is solved, at which the template is guaranteed to succeed.
+
+\begin{Remark}[Relation to the convex CPA method]\label{rem:hafstein}
+The methods of~\cite{palacios2024,hafstein2025} also interpolate on simplicial fans and impose the same vertex constraints, together with local convexity constraints. In~\cite{hafstein2025} feasibility of the convex linear program for fine triangulations is proved for $n=2$, and the case $n>2$ is left open. Lemma~\ref{lem:gauge} makes the convexity constraints unnecessary, and Theorem~\ref{thm:conv} holds in every dimension with an explicit fan size. It does not settle whether the convex linear program itself is feasible for large $K$ when $n>2$.
+\end{Remark}
+
+\begin{Proposition}[Exactness on refined fans]\label{prop:exact}
+Let $P$ be a polytope with $0$ in its interior and $A_iP\subseteq\lambda P$ for all $i$, and let $N_P$ be its gauge. If every cone of $\Phi_K$ is contained in a cone over a facet of $P$, then $y_s=N_P(r_s)$ satisfies $M_iy\le\lambda y$, so $\lambda^*(\Phi_K)\le\lambda$. If $P$ and $\lambda$ are rational, a positive rational multiple of $y$ lies in $T(\Phi_K,\lambda)$. If $P$ is an extremal polytope ($\lambda=\jsr(\cA)$), then $\lambda^*(\Phi_K)=\jsr(\cA)$, and the infimum is attained when moreover $P$ is rational.
+\end{Proposition}
+\begin{proof}
+$N_P$ is linear on each cone over a facet of $P$, hence on each cone of $\Phi_K$, so the barycentric interpolation is exact: $(M_iy)_k=N_P(A_ir_k)\le\lambda N_P(r_k)$. For rational $P$ the values $N_P(r_s)$ are rational. If $y$ is irrational, then for every $\varepsilon>0$ a rational $z\gg0$ close enough to $y$ satisfies $M_iz\le(\lambda+\varepsilon)z$ by continuity, and a positive rational multiple of $z$ satisfies $z\ge\mathbf1$; hence $\lambda^*(\Phi_K)\le\lambda$. The equality for extremal $P$ follows from Theorem~\ref{thm:spectral}.
+\end{proof}

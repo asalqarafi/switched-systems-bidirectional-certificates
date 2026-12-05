@@ -1,0 +1,8 @@
+manuscript/*.aux
+manuscript/*.fdb_latexmk
+manuscript/*.fls
+manuscript/*.log
+manuscript/*.out
+manuscript/*.blg
+manuscript/build.log
+code/__pycache__/

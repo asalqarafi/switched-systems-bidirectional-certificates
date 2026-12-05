@@ -1,0 +1,22 @@
+== Hadamard families
+n=2 rays=8 exact l1 template certificate at lam=1: True, max ratio 1
+   sum A R A^T == n^2 I: True  sum R == n I: True
+   rho_quad (SDP) = 1.414214  sqrt(n) = 1.414214
+   jsr lower (words<=6) = 1.000000
+n=4 rays=80 exact l1 template certificate at lam=1: True, max ratio 1
+   sum A R A^T == n^2 I: True  sum R == n I: True
+   rho_quad (SDP) = 2.000000  sqrt(n) = 2.000000
+   jsr lower (words<=6) = 1.000000
+== convergence rate (n=2)
+lb=3.236068 lam_big/lb-1=3.99e-13 kappa<=1.854 viol=0  K1:7.17e-03 K2:3.99e-13 K4:3.99e-13 K8:3.99e-13 K16:3.99e-13 K32:3.99e-13 K64:3.99e-13
+lb=3.561553 lam_big/lb-1=2.14e-12 kappa<=1.123 viol=0  K1:2.14e-12 K2:2.14e-12 K4:2.14e-12 K8:2.14e-12 K16:2.14e-12 K32:2.14e-12 K64:2.14e-12
+lb=4.541381 lam_big/lb-1=9.44e-14 kappa<=1.101 viol=0  K1:9.44e-14 K2:9.44e-14 K4:9.44e-14 K8:9.44e-14 K16:9.44e-14 K32:9.44e-14 K64:9.44e-14
+lb=3.781058 lam_big/lb-1=9.48e-13 kappa<=1.477 viol=0  K1:4.50e-02 K2:1.25e-02 K4:7.83e-03 K8:1.98e-04 K16:1.31e-04 K32:2.44e-05 K64:9.48e-13
+lb=4.000000 lam_big/lb-1=-2.49e-10 kappa<=1.250 viol=0  K1:4.55e-13 K2:-2.49e-10 K4:-2.49e-10 K8:-2.49e-10 K16:-2.49e-10 K32:-2.49e-10 K64:-2.49e-10
+lb=1.838416 lam_big/lb-1=2.22e-14 kappa<=3.677 viol=0  K1:2.92e-01 K2:3.58e-02 K4:1.94e-02 K8:1.86e-03 K16:2.22e-14 K32:2.22e-14 K64:2.22e-14
+lb=3.083505 lam_big/lb-1=1.14e-04 kappa<=1.717 viol=0  K1:8.85e-02 K2:2.34e-02 K4:1.19e-02 K8:4.56e-03 K16:2.13e-03 K32:7.76e-04 K64:3.31e-04
+lb=4.242641 lam_big/lb-1=5.98e-13 kappa<=1.414 viol=0  K1:5.98e-13 K2:5.98e-13 K4:5.98e-13 K8:5.98e-13 K16:5.98e-13 K32:5.98e-13 K64:5.98e-13
+lb=2.141127 lam_big/lb-1=1.34e-05 kappa<=3.362 viol=0  K1:2.42e-02 K2:1.43e-02 K4:6.63e-03 K8:2.06e-03 K16:9.60e-04 K32:4.25e-04 K64:1.98e-04
+lb=4.162278 lam_big/lb-1=5.65e-13 kappa<=1.270 viol=0  K1:2.52e-02 K2:5.65e-13 K4:5.65e-13 K8:5.65e-13 K16:5.65e-13 K32:5.65e-13 K64:5.65e-13
+lb=3.372281 lam_big/lb-1=1.05e-12 kappa<=1.186 viol=0  K1:1.24e-02 K2:1.05e-12 K4:1.05e-12 K8:1.05e-12 K16:1.05e-12 K32:1.05e-12 K64:1.05e-12
+lb=2.302776 lam_big/lb-1=9.39e-13 kappa<=2.829 viol=0  K1:6.41e-03 K2:9.39e-13 K4:9.39e-13 K8:9.39e-13 K16:9.39e-13 K32:9.39e-13 K64:9.39e-13

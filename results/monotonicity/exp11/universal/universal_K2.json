@@ -1,0 +1,20 @@
+{
+ "K": 2,
+ "planes_H(R1)": 25,
+ "planes_walls_PhiK": 36,
+ "planes_total": 49,
+ "cells": 1308,
+ "rays": 1070,
+ "cones": 2136,
+ "complete": "degree 1",
+ "refines_Phi1": true,
+ "refines_PhiK": true,
+ "refines_adapted_Psi": true,
+ "B_rate_6_5": true,
+ "B_max_ratio": "6/5",
+ "B_rho_float": 1.0,
+ "random_int_matrices": 300,
+ "random_increases_gt_1e-6": 0,
+ "random_max_rel_change": 1.190844289844506e-08,
+ "sec": 108.72387433052063
+}

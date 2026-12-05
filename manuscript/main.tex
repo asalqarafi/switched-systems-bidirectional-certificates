@@ -1,0 +1,73 @@
+%=================================================================
+% Mathematics (MDPI) — P124. Source of truth for every number: ../results/ and ../STATUS.md
+%=================================================================
+\documentclass[mathematics,article,submit,pdftex,moreauthors]{Definitions/mdpi}
+\makeatletter
+\let\c@algorithm\relax
+\let\thealgorithm\relax
+\makeatother
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{amssymb}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\jsr}{\hat\rho}
+\newcommand{\cA}{\mathcal{A}}
+\DeclareMathOperator{\cone}{cone}
+\DeclareMathOperator{\conv}{conv}
+
+\firstpage{1}
+\makeatletter
+\setcounter{page}{\@firstpage}
+\makeatother
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+\datereceived{ }
+\daterevised{ }
+\dateaccepted{ }
+\datepublished{ }
+
+\Title{Polyhedral Lyapunov Functions on Simplicial Fans without Convexity Constraints: Quantitative Completeness and Three-Outcome Rational Certificates for Switched Linear Systems}
+
+\newcommand{\orcidauthorA}{0009-0007-5072-7004}
+\newcommand{\orcidauthorB}{0000-0002-3155-9216}
+\Author{Bassam Almogadwy $^{1,}$*\orcidA{} and Abdulrahman Alqarafi $^{2,}$*\orcidB{}}
+\AuthorNames{Bassam Almogadwy and Abdulrahman Alqarafi}
+\address{%
+$^{1}$ \quad Department of Artificial Intelligence and Data Science, College of Computer Science and Engineering, Taibah University, Madinah 42353, Saudi Arabia; bmogadwi@taibahu.edu.sa\\
+$^{2}$ \quad Department of Information Systems, College of Computer Science and Engineering, Taibah University, Madinah 42353, Saudi Arabia; asalqarafi@taibahu.edu.sa}
+\corres{Correspondence: bmogadwi@taibahu.edu.sa (B.A.); asalqarafi@taibahu.edu.sa (A.A.)}
+
+\abstract{A failed Lyapunov search for a discrete-time switched linear system may mean a poor function class, instability, or an unfinished search. We give a linear-programming template whose three outputs, certified in exact rational arithmetic, keep these cases apart: a polyhedral Lyapunov function, a rational certificate that the template inequalities are infeasible, and a product of modes with spectral radius above one. The template assigns radii to the rays of a simplicial fan and imposes the vertex constraints of convex piecewise-linear Lyapunov programs without their convexity constraints; every feasible radius vector yields a polyhedral Lyapunov gauge. The main result is quantitative completeness in every dimension: on a fan of mesh $1/K$ it certifies the rate $\lambda(1+\kappa/K)$ whenever a gauge of eccentricity $\kappa$ has rate $\lambda$, and a finite-horizon polyhedral norm makes the required fan size computable in rational arithmetic. The template value is the joint spectral radius of the lifted family with independent row uncertainty, and every dual certificate exhibits a row selection of large spectral radius. The procedure stops exactly when the joint spectral radius differs from one. On all 16,200 scaled pairs of $2\times2$ matrices with entries in $\{-1,0,1\}$ and 8000 random $3\times3$ instances, no output contradicts independent bounds.}
+\keyword{switched linear systems; joint spectral radius; polyhedral Lyapunov functions; linear programming; theorem of alternatives; certificates of nonexistence; exact rational arithmetic}
+\MSC{93D20; 93C55; 15A18; 90C05; 15B48}
+
+\begin{document}
+\input{sections/introduction}
+\input{sections/preliminaries}
+\input{sections/template}
+\input{sections/duality}
+\input{sections/convergence}
+\input{sections/mesh}
+\input{sections/procedure}
+\input{sections/examples}
+\input{sections/experiments}
+\input{sections/discussion}
+
+\vspace{6pt}
+\authorcontributions{Conceptualization, B.A. and A.A.; methodology, B.A. and A.A.; software, B.A. and A.A.; validation, B.A. and A.A.; formal analysis, B.A. and A.A.; investigation, B.A. and A.A.; writing---original draft preparation, B.A. and A.A.; writing---review and editing, B.A. and A.A. Both authors contributed equally to this work. All authors have read and agreed to the published version of the manuscript.}
+\funding{This research received no external funding.}
+\institutionalreview{Not applicable.}
+\informedconsent{Not applicable.}
+\dataavailability{No external data were used. All matrix families are listed in the article. The code that generates and verifies all certificates, experiments and figures is openly available at \url{https://github.com/asalqarafi/switched-systems-bidirectional-certificates}.}
+\acknowledgments{During the preparation of this work, the authors used Claude (Anthropic) and ChatGPT (OpenAI) to assist with orchestration of the computations, code and drafting of the text. The authors checked every proof and every computation and take full responsibility for the content of this publication.}
+\conflictsofinterest{The authors declare no conflicts of interest.}
+\begin{adjustwidth}{-\extralength}{0cm}
+\reftitle{References}
+\bibliography{references}
+\PublishersNote{}
+\end{adjustwidth}
+\end{document}

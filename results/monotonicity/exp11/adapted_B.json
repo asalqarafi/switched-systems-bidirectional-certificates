@@ -1,0 +1,37 @@
+{
+ "phi1_cert": {
+  "ok": true,
+  "max_ratio": "6/5"
+ },
+ "P_facets": 18,
+ "n_rays_with_ysharp_lt_y": 0,
+ "adapted_phi1": {
+  "rays": 26,
+  "cones": 48,
+  "complete": "degree 1",
+  "ok": true,
+  "max_ratio": "6/5",
+  "rho_float": 1.0,
+  "interpolant_is_G": true
+ },
+ "stellar_to_phi2_rays": {
+  "rays": 98,
+  "cones": 192,
+  "complete": "degree 1",
+  "same_ray_set_as_PhiK": true,
+  "refines_adapted": true,
+  "ok_rate_6_5": true,
+  "max_ratio": "6/5",
+  "rho_float": 1.0
+ },
+ "stellar_to_phi4_rays": {
+  "rays": 386,
+  "cones": 768,
+  "complete": "degree 1",
+  "same_ray_set_as_PhiK": true,
+  "refines_adapted": true,
+  "ok_rate_6_5": true,
+  "max_ratio": "6/5",
+  "rho_float": 1.0
+ }
+}

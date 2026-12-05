@@ -1,0 +1,5 @@
+pairs 3240
+K=1: n=3228 cvx>free(1e-6)=0 cvx<free(1e-6)=4 max ratio=1.000000 None None
+K=2: n=3228 cvx>free(1e-6)=66 cvx<free(1e-6)=1 max ratio=1.000011 None None
+K=4: n=3228 cvx>free(1e-6)=250 cvx<free(1e-6)=32 max ratio=1.000533 None None
+K=8: n=3228 cvx>free(1e-6)=317 cvx<free(1e-6)=21 max ratio=1.000866 None None

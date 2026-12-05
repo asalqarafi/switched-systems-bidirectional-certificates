@@ -1,0 +1,5 @@
+numpy
+scipy
+sympy
+matplotlib
+python-sat

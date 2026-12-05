@@ -1,0 +1,50 @@
+\section{Counterexamples with certificates in both directions}\label{sec:examples}
+
+\subsection{Stable, polyhedral, and without a common quadratic Lyapunov function}
+A common quadratic Lyapunov function (CQLF) with rate $\gamma$ is a matrix $P\succ0$ with $A_i^\top PA_i\preceq\gamma^2P$ for all $i$; let $\rho_{\mathrm{quad}}(\cA)$ be the infimum of such $\gamma$. Always $\jsr(\cA)\le\rho_{\mathrm{quad}}(\cA)\le\sqrt n\,\jsr(\cA)$~\cite{ando1998}. Matrices $R_i\succeq0$ with $S=\sum_i(A_iR_iA_i^\top-\gamma^2R_i)\succeq0$ and $S\neq0$ certify that no CQLF has rate $\gamma$: for such $P$, $0\le\sum_i\langle R_i,\gamma^2P-A_i^\top PA_i\rangle=-\langle S,P\rangle<0$. This is the dual of the linear matrix inequality~\cite{boyd1994}; the condition $S\ne0$ cannot be dropped, as $A_1=I$, $\gamma=1$, $R_1=I$ shows.
+
+\begin{Proposition}\label{prop:hadamard}
+Let $H\in\{-1,1\}^{n\times n}$ be a Hadamard matrix ($H^\top H=nI$) with rows $s_1,\dots,s_n$, and let $A_k=e_ks_k^\top$, $k=1,\dots,n$. Then
+\begin{enumerate}
+\item $\jsr(\cA)=1$, and $y_r=\|r\|_1$ on $\Phi_1$ is a rational point of $T(\Phi_1,1)$, so $\lambda^*(\Phi_1)=1$;
+\item $\rho_{\mathrm{quad}}(\cA)=\sqrt n$, and $R_k=s_ks_k^\top$ certifies that no CQLF has rate $\gamma<\sqrt n$.
+\end{enumerate}
+Consequently, for every rational $\alpha$ with $1/\sqrt n\le\alpha<1$ the family $\alpha\cA$ is uniformly exponentially stable, has the rational polyhedral certificate $y_r=\|r\|_1$ on $\Phi_1$ with rate $\alpha$, and has no CQLF with rate $<1$, certified by the integer matrices $R_k$.
+\end{Proposition}
+\begin{proof}
+(1) $\|A_kx\|_1=|s_k^\top x|\le\|x\|_1$, so the $\ell_1$ norm has rate $1$ and $\jsr\le1$; $\rho(A_k)=|s_k^\top e_k|=1$ gives $\jsr\ge1$. The unit ball of $\|\cdot\|_1$ is the cross-polytope, whose facet cones are the closed orthants; every simplex of $\Phi_1$ lies in one closed orthant (its vertices have coordinates in $\{-1,0,1\}$ with a common nonzero sign pattern on a common facet cell), so Proposition~\ref{prop:exact} applies with $P$ the cross-polytope and $\lambda=1$.
+
+(2) $A_kR_kA_k^\top=e_k(s_k^\top s_k)^2e_k^\top=n^2e_ke_k^\top$, so $\sum_kA_kR_kA_k^\top=n^2I$, while $\sum_kR_k=H^\top H=nI$. If $P\succ0$ and $A_k^\top PA_k\preceq\gamma^2P$ for all $k$, then
+\[
+0\le\sum_k\big\langle R_k,\ \gamma^2P-A_k^\top PA_k\big\rangle=\gamma^2n\,\mathrm{tr}P-n^2\,\mathrm{tr}P,
+\]
+so $\gamma^2\ge n$; equivalently $S=(n^2-\gamma^2n)I\succ0$ for $\gamma<\sqrt n$. The upper bound $\rho_{\mathrm{quad}}\le\sqrt n\,\jsr=\sqrt n$ is~\cite{ando1998}. For $\alpha\cA$ every rate scales by $\alpha$.
+\end{proof}
+
+For $n=2$ and $H=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ the family is $A_1=\begin{pmatrix}1&1\\0&0\end{pmatrix}$, $A_2=\begin{pmatrix}0&0\\1&-1\end{pmatrix}$, which is also the pair with the largest ratio $\rho_{\mathrm{quad}}/\jsr$ in the search of Section~\ref{sec:experiments}. For $\alpha=3/4$ the CQLF certificate at $\gamma=1$ has slack $\alpha^2\sum_kA_kR_kA_k^\top-\sum_kR_k=\tfrac{9}{16}\cdot4I-2I=\tfrac14I\succeq0$.
+
+\subsection{A stable system with a certificate of template infeasibility}
+Let
+\[
+A_1=\tfrac23\begin{pmatrix}1&-1\\0&1\end{pmatrix},\qquad A_2=\tfrac23\begin{pmatrix}1&1\\-1&-1\end{pmatrix}.
+\]
+On $\Phi_2$ the integer radii, given for one ray of each antipodal pair and with $y_{-r}=y_r$,
+\[
+\begin{array}{c|cccccccc}
+r & (1,1) & (1,\tfrac12) & (1,0) & (1,-\tfrac12) & (1,-1) & (\tfrac12,1) & (0,1) & (-\tfrac12,1)\\\hline
+y_r & 77 & 58 & 39 & 42 & 57 & 58 & 39 & 48
+\end{array}
+\]
+satisfy $M_iy\le\frac{76}{77}y$ exactly, so the system is stable with rate at most $76/77$ by Lemma~\ref{lem:gauge}. On $\Phi_1$, the masses $\mu_1(-1,1)=2000/3003$ and $\mu_2(-1,0)=1003/3003$ (all other masses zero) form a dual certificate at $\lambda=1$. Indeed $A_1(-1,1)^\top=\frac43\,(-1,\frac12)^\top$ is split equally between the rays $(-1,0)$ and $(-1,1)$, and $A_2(-1,0)^\top=\frac23(-1,1)^\top$; the ray $(-1,1)$ receives $\frac23(\mu_1+\mu_2)=\frac{2002}{3003}\ge\mu_1$ and the ray $(-1,0)$ receives $\frac23\mu_1=\frac{4000}{9009}\ge\mu_2$. The selection read off from this certificate is the Fibonacci matrix $\frac23\begin{pmatrix}1&1\\1&0\end{pmatrix}$ on these two rays, with spectral radius $\frac23\varphi\approx1.0787$, where $\varphi$ is the golden ratio. For the unscaled pair our computations give $\lambda^*(\Phi_1)=1.6180339887$, $\lambda^*(\Phi_2)=1.4655712319$, $\lambda^*(\Phi_4)=1.3379443348$, $\lambda^*(\Phi_8)=1.3275115976$ and $\lambda^*(\Phi_{32})=1.3205589855$, while products of length at most $14$ give $\jsr\ge1.3195079108$. The coarse template thus sees a Fibonacci growth that the system does not have. Figure~\ref{fig:dualex} shows the certificate and the values of the template for $K=1,2,4,\dots,32$.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_09_dual_certificate_example.pdf}
+\caption{The stable pair $A_1=\frac23\left(\begin{smallmatrix}1&-1\\0&1\end{smallmatrix}\right)$, $A_2=\frac23\left(\begin{smallmatrix}1&1\\-1&-1\end{smallmatrix}\right)$. (\textbf{a}) The dual certificate on $\Phi_1$ at $\lambda=1$: the masses $\mu_1(-1,1)$ and $\mu_2(-1,0)$ (large markers), their images under $A_1$ and $A_2$ (open markers) and the barycentric redistribution onto the rays (dashed, with weights). The inflow at each ray is at least its outflow, which is condition (D) of Theorem~\ref{thm:alt}; checked in exact arithmetic. (\textbf{b}) $\lambda^*(\Phi_K)$ of the scaled pair for $K=1,2,4,8,16,32$ ($\frac23$ of the unscaled values in the text; floating-point bisection), against the rate $1$ and the lower bound $\frac23\cdot1.3195079108\le\jsr(\cA)$. On $\Phi_1$ the value is $\frac23\varphi>1$; on $\Phi_2$ the integer radii above certify the rate $\frac{76}{77}$ (exact).}
+\label{fig:dualex}
+\end{figure}
+
+
+For this family, minimising the rate of $G_y$ over all symmetric radii on the eight rays of $\Phi_1$ (Nelder--Mead from $40$ random starts, each rate evaluated by linear programming) gave $1.078689$, which agrees with $\frac23\varphi=1.078689$ to six digits; rational radii near the optimum, checked exactly, give rate $1.0786893$. So in this instance the dual certificate on $\Phi_1$ also reflects the best gauge with vertices on those rays; this is a numerical observation, not a theorem.
+
+Proposition~\ref{cor:computable} applies with $\lambda=19/20$: in exact arithmetic $c_b>\lambda^b$ for $b\le12$ and $c_{13}=2^{18}/3^{12}<(19/20)^{13}$, so $C_{13}=\max_{j<13}c_j\lambda^{-j}=128000/61731\approx2.0735$, and every $K>C_{13}\lambda/(1-\lambda)\approx39.4$ works. On $\Phi_{40}$ the procedure returned an exact certificate with rate $4632/4913\approx0.9428$, below the guaranteed $\lambda(1+C_{13}/40)\approx0.99925$.
+

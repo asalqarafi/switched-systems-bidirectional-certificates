@@ -1,0 +1,1 @@
+{'inst': 400, 'pairs': 3483, 'skipped': 117, 'convex_fail': np.int64(0), 'feas_fail': np.int64(0), 'worst_convex': np.float64(1.0125726832301619e-15), 'worst_feas': 0.0}
